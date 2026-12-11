@@ -405,4 +405,4 @@ An interactive map where visitors pick a valley, click a peak and see its photos
 - **Content:** edit `src/data/peaks.ts` (peaks and valleys). Add videos as `{ provider: "youtube", id, title }`. Photos are keys from `src/data/images.ts`.
 - **Coordinates are placeholders.** Every peak has `coordsApproximate: true` until the guides supply GPS tracks.
 - **Tiles are for prototyping only** (OpenTopoMap, Esri imagery, AWS terrain). Before launch, move to a licensed provider (MapTiler, Stadia or Mapbox) in `src/components/site/peak-map.tsx` and update the CSP in `public/_headers` and `vercel.json`.
-- **Client-only:** `maplibre-gl` is loaded lazily in the browser; the rest of the site is unaffected.
+- **Client-only:** Cesium is loaded lazily in the browser and requires WebGL. Its bundled code uses `new Function`, so the `script-src` policy in `vercel.json` and `public/_headers` includes `'unsafe-eval'`. This relaxes CSP's protection against injected JavaScript; keep it only while using this Cesium map.
