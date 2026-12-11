@@ -1,0 +1,311 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ArrowUpRight,
+  Instagram,
+  Youtube,
+  Linkedin,
+  Facebook,
+  MessageCircle,
+  ArrowRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { siteConfig, copy } from "@/data/siteConfig";
+import { imageFor } from "@/data/images";
+import * as Dialog from "@radix-ui/react-dialog";
+import { SmoothScroll, ScrollProgress, RouteChangeEffects } from "@/components/site/motion";
+import { shouldRevealNavigation } from "@/lib/navigation";
+
+export function whatsappUrl(
+  message = "Hello Pahadi Bakra! I would like to plan a mountain journey.",
+): string {
+  return `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+export function Wordmark() {
+  const image = imageFor("logo");
+  return (
+    <Link to="/" className="wordmark" aria-label="Pahadi Bakra home">
+      <img src={image.src} width={image.width} height={image.height} alt="" />
+      <div>
+        <div className="wordmark-name">PAHADI BAKRA</div>
+        <div className="wordmark-tagline">{siteConfig.tagline}</div>
+      </div>
+    </Link>
+  );
+}
+const socialIcons = [Instagram, Youtube, Linkedin, Facebook];
+export function SocialLinks() {
+  return (
+    <div className="social-links">
+      {siteConfig.social.map((s, i) => {
+        const Icon = socialIcons[i];
+        if (!Icon) return null;
+        return s.url === "#" ? (
+          <span key={s.name} title={`${s.name} — official link to be supplied`}>
+            <Icon aria-label={s.name} />
+          </span>
+        ) : (
+          <a
+            key={s.name}
+            href={s.url.startsWith("https://") ? s.url : "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.name}
+          >
+            <Icon />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+function Dropdown({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="nav-dropdown"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <Button
+        variant="ghost"
+        className="nav-dropdown-trigger"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {title}
+        <ChevronDown />
+      </Button>
+      {open && (
+        <div className="nav-dropdown-menu" onClick={() => setOpen(false)}>
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+function FieldLinks({ mobile = false }: { mobile?: boolean }) {
+  if (mobile) {
+    return (
+      <Link className="sub-link" to="/field-work/projects">
+        Projects
+      </Link>
+    );
+  }
+  return (
+    <>
+      <Link to="/field-work/projects">Projects</Link>
+      <Link to="/field-work/chhattisgarh-climbing-initiative">
+        Chhattisgarh Climbing Initiative
+      </Link>
+      <Link to="/field-work/collaborations">Collaborations</Link>
+    </>
+  );
+}
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const previousPath = useRef(path);
+  const keepVisibleOnDetail = path.startsWith("/treks/") || path.startsWith("/climbs/");
+  useEffect(() => {
+    let previous = window.scrollY;
+    let last = performance.now();
+    const update = () => {
+      const y = window.scrollY;
+      const now = performance.now();
+      const delta = previous - y;
+      setScrolled(y > 60);
+      if (y <= 60 || keepVisibleOnDetail) setHidden(false);
+      else if (delta < 0) setHidden(true);
+      else if (shouldRevealNavigation(delta, now - last)) setHidden(false);
+      previous = y;
+      last = now;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [keepVisibleOnDetail]);
+  useEffect(() => {
+    if (previousPath.current === path) return;
+    previousPath.current = path;
+    setMenu(false);
+    setHidden(false);
+  }, [path]);
+  return (
+    <>
+      <header className={`site-header ${scrolled ? "scrolled" : ""} ${hidden ? "nav-hidden" : ""}`}>
+        <div className="contact-bar">
+          <div className="site-width">
+            <div className="flex items-center gap-5">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+                WhatsApp {siteConfig.phone}
+              </a>
+              <span className="text-snow/40">·</span>
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            </div>
+            <SocialLinks />
+          </div>
+        </div>
+        <div className="nav-main site-width">
+          <Wordmark />
+          <nav className="desktop-nav" aria-label="Main navigation">
+            <Link to="/climbs">Climbs</Link>
+            <Link to="/treks">Treks</Link>
+            <Link to="/custom-journeys">Custom Journeys</Link>
+            <Link to="/map">Peak Map</Link>
+            <Dropdown title="Field Work">
+              <FieldLinks />
+            </Dropdown>
+            <Dropdown title="Who We Are">
+              <Link to="/about">Our Team</Link>
+              <Link to="/blog">Blog</Link>
+            </Dropdown>
+            <Button asChild className="nav-cta">
+              <Link to="/contact">
+                Enquire <ArrowUpRight />
+              </Link>
+            </Button>
+          </nav>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="menu-trigger"
+            aria-label="Open navigation"
+            onClick={() => setMenu(true)}
+          >
+            <Menu />
+          </Button>
+        </div>
+      </header>
+      <Dialog.Root open={menu} onOpenChange={setMenu}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="dialog-overlay" />
+          <Dialog.Content className="mobile-menu">
+            <Dialog.Title className="sr-only">Website navigation</Dialog.Title>
+            <Dialog.Description className="sr-only">
+              Explore Pahadi Bakra expeditions and field work.
+            </Dialog.Description>
+            <div className="mobile-menu-top">
+              <Wordmark />
+              <Dialog.Close asChild>
+                <Button variant="ghost" size="icon" aria-label="Close navigation">
+                  <X />
+                </Button>
+              </Dialog.Close>
+            </div>
+            <nav aria-label="Mobile navigation">
+              <Link to="/climbs">Climbs</Link>
+              <Link to="/treks">Treks</Link>
+              <Link to="/custom-journeys">Custom Journeys</Link>
+              <Link to="/map">Peak Map</Link>
+              <Link className="mobile-field-work-link" to="/field-work/projects">
+                Field Work
+              </Link>
+              <FieldLinks mobile />
+              <Link to="/about">Our Team</Link>
+              <Link to="/blog">Blog</Link>
+              <Button asChild className="mt-5">
+                <Link to="/contact">
+                  Plan Your Trip <ArrowRight />
+                </Link>
+              </Button>
+            </nav>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </>
+  );
+}
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="site-width">
+        <div className="footer-top">
+          <div>
+            <Wordmark />
+            <p className="mt-5">{siteConfig.tagline}.</p>
+            <div className="mt-7">
+              <SocialLinks />
+            </div>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <nav className="footer-links" aria-label="Explore">
+              <Link to="/climbs">Climbs</Link>
+              <Link to="/treks">Treks</Link>
+              <Link to="/custom-journeys">Custom Journeys</Link>
+              <Link to="/map">Peak Map</Link>
+              <Link to="/about">Our Team</Link>
+              <Link to="/blog">Blog</Link>
+            </nav>
+          </div>
+          <div>
+            <h3>Field Work</h3>
+            <nav className="footer-links" aria-label="Field work">
+              <FieldLinks />
+            </nav>
+          </div>
+          <div>
+            <h3>Let’s talk mountains</h3>
+            <div className="footer-links">
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+                {siteConfig.phone} <ArrowUpRight className="inline size-3" />
+              </a>
+            </div>
+            <p className="mt-5">
+              {copy.footer.address}
+              <br />
+              {copy.footer.office}
+            </p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>{copy.footer.copyright}</span>
+          <nav className="footer-legal" aria-label="Legal">
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-and-conditions">Terms & Conditions</Link>
+            <Link to="/payment-policy">Payment Policy</Link>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
+}
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <SmoothScroll />
+      <ScrollProgress />
+      <RouteChangeEffects />
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
+      <Footer />
+      <a
+        className="whatsapp-button"
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact Pahadi Bakra on WhatsApp"
+        title="WhatsApp our team"
+      >
+        <MessageCircle />
+      </a>
+    </>
+  );
+}

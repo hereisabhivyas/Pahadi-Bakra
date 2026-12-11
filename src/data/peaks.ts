@@ -1,0 +1,193 @@
+import type { Peak, Valley } from "@/types";
+import { documentDefaults } from "./siteConfig";
+
+/**
+ * Interactive peak map content (prototype).
+ *
+ * TODO (owner / guides) before launch:
+ *  - Replace every lat/lng with a surveyed point from a GPS track (GPX) and set coordsApproximate to false.
+ *    The values below are rough placeholders and can be several kilometres out.
+ *  - Replace placeholder photo keys with dedicated photos of each peak (src/data/images.ts).
+ *  - Add real videos: { provider: "youtube", id: "<video id>", title: "..." } or { provider: "vimeo", id: "<number>", title: "..." }.
+ */
+export const valleys: Valley[] = [
+  {
+    ...documentDefaults,
+    id: "duhangan",
+    slug: "duhangan-valley",
+    name: "Duhangan Valley",
+    region: "Himachal Pradesh",
+    summary:
+      "A glaciated side valley above Jagatsukh near Manali, gateway to Jagatsukh, Norbu, Consolation and Duhangan Col.",
+  },
+  {
+    ...documentDefaults,
+    id: "lidder",
+    slug: "lidder-valley",
+    name: "Lidder Valley",
+    region: "Kashmir",
+    summary: "The approach to Kolahoi, the highest peak of Kashmir, through high alpine meadows.",
+  },
+  {
+    ...documentDefaults,
+    id: "markha",
+    slug: "markha-valley",
+    name: "Markha Valley",
+    region: "Ladakh",
+    summary: "Dry Ladakhi high country around Kang Yatse and Dzo Jongo, with serious altitude.",
+  },
+  {
+    ...documentDefaults,
+    id: "tso-moriri",
+    slug: "tso-moriri",
+    name: "Tso Moriri Basin",
+    region: "Ladakh",
+    summary: "The remote Changthang plateau and the Mentok Kangri ridge above Tso Moriri.",
+  },
+];
+
+export const peaks: Peak[] = [
+  {
+    ...documentDefaults,
+    id: "mount-kolahoi",
+    slug: "mount-kolahoi",
+    name: "Mount Kolahoi",
+    kind: "peak",
+    elevationM: 5425,
+    lat: 34.13,
+    lng: 75.34,
+    coordsApproximate: true,
+    region: "Kashmir",
+    valleyId: "lidder",
+    summary:
+      "The highest peak of Kashmir. The glacier approach through the Lidder Valley is heavily crevassed, followed by a sustained summit headwall of steep snow and ice.",
+    photos: ["climbs", "snow", "hero"],
+    videos: [],
+    tripSlugs: ["mount-kolahoi"],
+  },
+  {
+    ...documentDefaults,
+    id: "jagatsukh-1-2",
+    slug: "jagatsukh-1-2",
+    name: "Jagatsukh I & II",
+    kind: "peak",
+    elevationM: 5300,
+    lat: 32.31,
+    lng: 77.3,
+    coordsApproximate: true,
+    region: "Himachal Pradesh",
+    valleyId: "duhangan",
+    summary:
+      "A classic alpine objective in the Duhangan basin, relatively uncrowded despite its proximity to Manali. Glacier travel, crevasse navigation and steady summit slopes.",
+    photos: ["jagatsukh", "snow", "hero"],
+    videos: [],
+    tripSlugs: ["jagatsukh-1-2"],
+  },
+  {
+    ...documentDefaults,
+    id: "norbu-peak",
+    slug: "norbu-peak",
+    name: "Norbu Peak",
+    kind: "peak",
+    elevationM: 5226,
+    lat: 32.3,
+    lng: 77.33,
+    coordsApproximate: true,
+    region: "Himachal Pradesh",
+    valleyId: "duhangan",
+    summary:
+      "A demanding peak above the Duhangan glacier, reached via Duhangan Col, with direct lines that still invite first ascents.",
+    photos: ["norbu", "snow"],
+    videos: [],
+    tripSlugs: ["norbu-peak"],
+  },
+  {
+    ...documentDefaults,
+    id: "consolation-peak",
+    slug: "consolation-peak",
+    name: "Consolation Peak",
+    kind: "peak",
+    elevationM: 5170,
+    lat: 32.27,
+    lng: 77.35,
+    coordsApproximate: true,
+    region: "Himachal Pradesh",
+    valleyId: "duhangan",
+    summary: "A neighbour of Deo Tibba: steep terrain, crevasses and long summit days.",
+    photos: ["consolation", "snow"],
+    videos: [],
+    tripSlugs: ["consolation-peak"],
+  },
+  {
+    ...documentDefaults,
+    id: "duhangan-col",
+    slug: "duhangan-col",
+    name: "Duhangan Col",
+    kind: "pass",
+    elevationM: 5200,
+    lat: 32.31,
+    lng: 77.32,
+    coordsApproximate: true,
+    region: "Himachal Pradesh",
+    valleyId: "duhangan",
+    summary:
+      "A steep glaciated pass connecting Deo Tibba and Norbu Peak. A real expedition crossing.",
+    photos: ["snow", "norbu"],
+    videos: [],
+    tripSlugs: ["duhangan-col", "norbu-peak"],
+  },
+  {
+    ...documentDefaults,
+    id: "kang-yatse-ii",
+    slug: "kang-yatse-ii",
+    name: "Kang Yatse II",
+    kind: "peak",
+    elevationM: 6250,
+    lat: 33.93,
+    lng: 77.37,
+    coordsApproximate: true,
+    region: "Ladakh",
+    valleyId: "markha",
+    summary:
+      "Often sold as a trekking peak, but its altitude and exposure make it a serious and rewarding objective.",
+    photos: ["kangyatse", "rumtse"],
+    videos: [],
+    tripSlugs: ["ky-2-dzo-jongo-e"],
+  },
+  {
+    ...documentDefaults,
+    id: "dzo-jongo-east",
+    slug: "dzo-jongo-east",
+    name: "Dzo Jongo East",
+    kind: "peak",
+    elevationM: 6260,
+    lat: 33.87,
+    lng: 77.43,
+    coordsApproximate: true,
+    region: "Ladakh",
+    valleyId: "markha",
+    summary:
+      "Paired with Kang Yatse II on a 14-day Ladakh expedition: sustained slopes and glacier travel at high altitude.",
+    photos: ["kangyatse", "rumtse"],
+    videos: [],
+    tripSlugs: ["ky-2-dzo-jongo-e"],
+  },
+  {
+    ...documentDefaults,
+    id: "mentok-kangri",
+    slug: "mentok-kangri",
+    name: "Mentok Kangri Trio",
+    kind: "peak",
+    elevationM: 6270,
+    lat: 32.88,
+    lng: 78.15,
+    coordsApproximate: true,
+    region: "Ladakh",
+    valleyId: "tso-moriri",
+    summary:
+      "Three peaks near Tso Moriri connected by a relatively simple ridge, made demanding by altitude.",
+    photos: ["mentok", "rumtse"],
+    videos: [],
+    tripSlugs: ["mentok-kangri-trio", "rumtse-to-korzok"],
+  },
+];
