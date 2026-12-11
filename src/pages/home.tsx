@@ -20,7 +20,7 @@ import {
   Parallax,
 } from "@/components/site/shared";
 
-const PeakMap = lazy(() => import("@/components/site/peak-map"));
+const PeakMap = lazy(() => import("@/components/site/peak-map-maplibre"));
 
 function PeakMapPreview({ trips, height }: { trips: Trip[]; height: number }) {
   const { data: peaks } = useSuspenseQuery(peaksQuery);

@@ -77,18 +77,23 @@ test("admin page does not expose controls before authentication exists", async (
   await expect(page.getByRole("textbox")).toHaveCount(0);
 });
 
-test("map page is wired in navigation and renders Cesium with peak hover popup", async ({
+test("map page is wired in navigation and renders MapLibre with peak hover popup", async ({
   page,
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
+  page.on("console", (message) => {
+    if (message.type() === "error" && message.text().includes("Worker failed to load")) {
+      errors.push(message.text());
+    }
+  });
 
   await page.goto("/");
   await page.getByRole("link", { name: "Peak Map" }).first().click();
   await expect(page).toHaveURL(/\/map/);
 
   await expect(page.getByRole("heading", { name: /the peaks, valley by valley/i })).toBeVisible();
-  await expect(page.locator(".cesium-widget canvas")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator(".maplibregl-canvas")).toBeVisible({ timeout: 15000 });
   await expect(page.locator(".peakmap-seg, .peakmap-valleys")).toHaveCount(0);
   await expect(
     page.getByRole("application", { name: /interactive flat satellite map/i }),

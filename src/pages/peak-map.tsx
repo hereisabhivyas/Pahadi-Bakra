@@ -11,11 +11,11 @@ import {
   PageTransition,
   Reveal,
 } from "@/components/site/shared";
-import type { MapLayer, MapView } from "@/components/site/peak-map";
+import type { MapLayer, MapView } from "@/components/site/peak-map-maplibre";
 import type { Peak, PeakVideo, Trip } from "@/types";
 
-// Loaded in the browser only: Cesium needs WebGL and the DOM.
-const PeakMap = lazy(() => import("@/components/site/peak-map"));
+// Loaded in the browser only: MapLibre needs WebGL and the DOM.
+const PeakMap = lazy(() => import("@/components/site/peak-map-maplibre"));
 
 export interface PeakMapState {
   peak?: string;
