@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, MessageCircle, Check, Compass } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { peaksQuery } from "@/api";
 import { Button } from "@/components/ui/button";
 import { Hero, DifficultyMeter, Accordion, CTA, PageTransition } from "@/components/site/shared";
 import { whatsappUrl } from "@/components/site-layout";
@@ -16,8 +14,6 @@ const tabs = [
   { id: "private-tour", label: "Private Tour" },
 ];
 export function PriceCard({ trip }: { trip: Trip }) {
-  const { data: peaks } = useQuery(peaksQuery);
-  const matchedPeak = peaks?.find((p) => p.tripSlugs.includes(trip.slug));
   return (
     <aside className="price-card">
       <div className="eyebrow text-primary">Your mountain journey</div>
@@ -49,11 +45,6 @@ export function PriceCard({ trip }: { trip: Trip }) {
       <Link to="/custom-journeys" className="text-link">
         Make it a private tour <ArrowUpRight />
       </Link>
-      {matchedPeak && (
-        <Link to="/map" search={{ peak: matchedPeak.slug }} className="text-link mt-4">
-          <Compass /> View {matchedPeak.name} on 3D Map <ArrowUpRight />
-        </Link>
-      )}
     </aside>
   );
 }

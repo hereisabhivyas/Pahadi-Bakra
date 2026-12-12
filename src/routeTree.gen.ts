@@ -14,7 +14,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomJourneysRouteImport } from './routes/custom-journeys'
-import { Route as MapRouteImport } from './routes/map'
 import { Route as PaymentPolicyRouteImport } from './routes/payment-policy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SkiRouteImport } from './routes/ski'
@@ -53,11 +52,6 @@ const ContactRoute = ContactRouteImport.update({
 const CustomJourneysRoute = CustomJourneysRouteImport.update({
   id: '/custom-journeys',
   path: '/custom-journeys',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapRoute = MapRouteImport.update({
-  id: '/map',
-  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentPolicyRoute = PaymentPolicyRouteImport.update({
@@ -139,7 +133,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/custom-journeys': typeof CustomJourneysRoute
-  '/map': typeof MapRoute
   '/payment-policy': typeof PaymentPolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/ski': typeof SkiRoute
@@ -161,7 +154,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/custom-journeys': typeof CustomJourneysRoute
-  '/map': typeof MapRoute
   '/payment-policy': typeof PaymentPolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/ski': typeof SkiRoute
@@ -184,7 +176,6 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/custom-journeys': typeof CustomJourneysRoute
-  '/map': typeof MapRoute
   '/payment-policy': typeof PaymentPolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/ski': typeof SkiRoute
@@ -208,7 +199,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/custom-journeys'
-    | '/map'
     | '/payment-policy'
     | '/privacy-policy'
     | '/ski'
@@ -230,7 +220,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/custom-journeys'
-    | '/map'
     | '/payment-policy'
     | '/privacy-policy'
     | '/ski'
@@ -252,7 +241,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/custom-journeys'
-    | '/map'
     | '/payment-policy'
     | '/privacy-policy'
     | '/ski'
@@ -275,7 +263,6 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
   CustomJourneysRoute: typeof CustomJourneysRoute
-  MapRoute: typeof MapRoute
   PaymentPolicyRoute: typeof PaymentPolicyRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SkiRoute: typeof SkiRoute
@@ -327,13 +314,6 @@ declare module '@tanstack/react-router' {
       path: '/custom-journeys'
       fullPath: '/custom-journeys'
       preLoaderRoute: typeof CustomJourneysRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/map': {
-      id: '/map'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment-policy': {
@@ -443,7 +423,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
   CustomJourneysRoute: CustomJourneysRoute,
-  MapRoute: MapRoute,
   PaymentPolicyRoute: PaymentPolicyRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SkiRoute: SkiRoute,

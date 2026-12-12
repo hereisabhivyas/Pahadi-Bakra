@@ -397,11 +397,10 @@ Review the route's `head` function and
 - [`src/routes/README.md`](./src/routes/README.md) — TanStack file-routing rules
 - [`.env.example`](./.env.example) — supported environment variables
 
-## Peak map prototype (`/map`)
+## Homepage peak map
 
-An interactive map where visitors pick a valley, click a peak and see its photos, videos and expeditions. The page is `noindex` until the owner chooses a final design.
+The interactive map is embedded in the homepage expedition lineup and loaded in the browser through the shared MapLibre component.
 
-- **Two looks, one component:** `view=2d` is a flat topographic map; `view=3d` is tilted 3D terrain. Both support a topographic or satellite base layer. Example: `/map?view=2d&peak=mount-kolahoi`.
 - **Content:** edit `src/data/peaks.ts` (peaks and valleys). Add videos as `{ provider: "youtube", id, title }`. Photos are keys from `src/data/images.ts`.
 - **Coordinates are placeholders.** Every peak has `coordsApproximate: true` until the guides supply GPS tracks.
 - **Tiles are for prototyping only** (OpenTopoMap, Esri imagery, AWS terrain). Before launch, move to a licensed provider (MapTiler, Stadia or Mapbox) in `src/components/site/peak-map-maplibre.tsx` and update the CSP in `public/_headers` and `vercel.json`.

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Compass } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { tripsQuery } from "@/api";
 import { copy } from "@/data/siteConfig";
 import type { TripType } from "@/types";
@@ -88,10 +88,6 @@ export function TripListPage({
             {filtered.length} {type === "climb" ? "climbing expeditions" : "wilderness treks"}
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link className="text-link" to="/map">
-              <Compass /> Explore 3D Peak Map
-              <ArrowUpRight />
-            </Link>
             <Link className="text-link" to="/custom-journeys">
               Customize the {type === "climb" ? "Climb" : "Trek"}
               <ArrowUpRight />
