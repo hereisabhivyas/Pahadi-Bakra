@@ -6,6 +6,7 @@ const pages = [
   "/climbs",
   "/treks",
   "/custom-journeys",
+  "/ski",
   "/field-work/projects",
   "/field-work/chhattisgarh-climbing-initiative",
   "/field-work/collaborations",

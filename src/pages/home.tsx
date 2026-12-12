@@ -98,8 +98,8 @@ export function HomePage() {
           <p className="hero-subtitle">{copy.home.subtitle}</p>
           <div className="hero-actions">
             <Button asChild>
-              <Link to="/climbs">
-                Explore Climbs <ArrowUpRight />
+              <Link to="/custom-journeys">
+                Custom Journeys <ArrowUpRight />
               </Link>
             </Button>
             <Button asChild variant="hero">

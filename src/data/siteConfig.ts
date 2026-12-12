@@ -53,6 +53,11 @@ export const copy = {
     intro:
       "Small groups, professional staff and good food. Explore the Himalaya with specialist trek guides and local staff.",
   },
+  ski: {
+    title: "Ski Expeditions",
+    description:
+      "Our Himalayan ski program is in the works. Trip details and dates will be shared here once they are confirmed.",
+  },
   facts: [
     { title: "Since 2018", text: "Built on years in the field", icon: "mountain" },
     {

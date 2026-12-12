@@ -17,6 +17,7 @@ import { Route as CustomJourneysRouteImport } from './routes/custom-journeys'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PaymentPolicyRouteImport } from './routes/payment-policy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as SkiRouteImport } from './routes/ski'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -67,6 +68,11 @@ const PaymentPolicyRoute = PaymentPolicyRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkiRoute = SkiRouteImport.update({
+  id: '/ski',
+  path: '/ski',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/map': typeof MapRoute
   '/payment-policy': typeof PaymentPolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/ski': typeof SkiRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/climbs/$slug': typeof ClimbsSlugRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/map': typeof MapRoute
   '/payment-policy': typeof PaymentPolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/ski': typeof SkiRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/climbs/$slug': typeof ClimbsSlugRoute
@@ -179,6 +187,7 @@ export interface FileRoutesById {
   '/map': typeof MapRoute
   '/payment-policy': typeof PaymentPolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/ski': typeof SkiRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/climbs/$slug': typeof ClimbsSlugRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/payment-policy'
     | '/privacy-policy'
+    | '/ski'
     | '/terms-and-conditions'
     | '/blog/$slug'
     | '/climbs/$slug'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/payment-policy'
     | '/privacy-policy'
+    | '/ski'
     | '/terms-and-conditions'
     | '/blog/$slug'
     | '/climbs/$slug'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/payment-policy'
     | '/privacy-policy'
+    | '/ski'
     | '/terms-and-conditions'
     | '/blog/$slug'
     | '/climbs/$slug'
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   MapRoute: typeof MapRoute
   PaymentPolicyRoute: typeof PaymentPolicyRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  SkiRoute: typeof SkiRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ClimbsSlugRoute: typeof ClimbsSlugRoute
@@ -335,6 +348,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ski': {
+      id: '/ski'
+      path: '/ski'
+      fullPath: '/ski'
+      preLoaderRoute: typeof SkiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-and-conditions': {
@@ -426,6 +446,7 @@ const rootRouteChildren: RootRouteChildren = {
   MapRoute: MapRoute,
   PaymentPolicyRoute: PaymentPolicyRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  SkiRoute: SkiRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   BlogSlugRoute: BlogSlugRoute,
   ClimbsSlugRoute: ClimbsSlugRoute,

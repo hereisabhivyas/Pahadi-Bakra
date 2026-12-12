@@ -161,8 +161,7 @@ function Navbar() {
           <nav className="desktop-nav" aria-label="Main navigation">
             <Link to="/climbs">Climbs</Link>
             <Link to="/treks">Treks</Link>
-            <Link to="/custom-journeys">Custom Journeys</Link>
-            <Link to="/map">Peak Map</Link>
+            <Link to="/ski">Ski</Link>
             <Dropdown title="Field Work">
               <FieldLinks />
             </Dropdown>
@@ -206,8 +205,7 @@ function Navbar() {
             <nav aria-label="Mobile navigation">
               <Link to="/climbs">Climbs</Link>
               <Link to="/treks">Treks</Link>
-              <Link to="/custom-journeys">Custom Journeys</Link>
-              <Link to="/map">Peak Map</Link>
+              <Link to="/ski">Ski</Link>
               <Link className="mobile-field-work-link" to="/field-work/projects">
                 Field Work
               </Link>
@@ -243,8 +241,7 @@ function Footer() {
             <nav className="footer-links" aria-label="Explore">
               <Link to="/climbs">Climbs</Link>
               <Link to="/treks">Treks</Link>
-              <Link to="/custom-journeys">Custom Journeys</Link>
-              <Link to="/map">Peak Map</Link>
+              <Link to="/ski">Ski</Link>
               <Link to="/about">Our Team</Link>
               <Link to="/blog">Blog</Link>
             </nav>
