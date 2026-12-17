@@ -11,12 +11,15 @@ export interface ImageAsset {
   width: number;
   height: number;
 }
-export type TripType = "climb" | "trek";
+export type TripType = "climb" | "trek" | "ski";
 export interface ItineraryDay {
   day: number;
+  dayLabel?: string;
   title: string;
   elevation: string;
   description?: string;
+  walking?: string;
+  overnight?: string;
 }
 export interface EquipmentGroup {
   name: string;
@@ -27,6 +30,7 @@ export interface Trip extends Document {
   type: TripType;
   name: string;
   region: string;
+  regions?: string[];
   duration: number;
   startCity: string;
   elevation: string;
@@ -35,14 +39,51 @@ export interface Trip extends Document {
   image: string;
   description: string;
   overview?: string;
+  expect?: string;
   bestTime?: string;
   price?: number;
   featured?: boolean;
+  fitness?: string;
+  difficulty?: string;
+  skiLevel?: string;
   itinerary?: ItineraryDay[];
   includes?: string[];
   excludes?: string[];
   equipment?: EquipmentGroup[];
   gettingHere?: string;
+}
+export interface RegionTripRow {
+  name: string;
+  type: TripType;
+  days: number;
+  price?: number;
+  slug?: string;
+  note?: string;
+}
+export interface Region extends Document {
+  name: string;
+  shortName: string;
+  tagline: string;
+  image: string;
+  lat: number;
+  lng: number;
+  cardFacts: string[];
+  cardSeason: string;
+  roadhead: string;
+  nearestTown: string;
+  altitudeRange: string;
+  bestMonths: string;
+  distance: string;
+  overview: string[];
+  different: string[];
+  access: string;
+  goodToKnow: string;
+  accessNote?: string;
+  season: { good: string; possible: string; notes: string };
+  recce?: string;
+  seoTitle: string;
+  seoDescription: string;
+  trips: RegionTripRow[];
 }
 export interface Guide extends Document {
   name: string;

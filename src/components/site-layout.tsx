@@ -162,11 +162,17 @@ function Navbar() {
             <Link to="/climbs">Climbs</Link>
             <Link to="/treks">Treks</Link>
             <Link to="/ski">Ski</Link>
+            <Link to="/regions">Regions</Link>
+            <Dropdown title="Plan Your Trip">
+              <Link to="/preparation-guide">Preparation Guide</Link>
+              <Link to="/faq">Frequently Asked Questions</Link>
+            </Dropdown>
             <Dropdown title="Field Work">
               <FieldLinks />
             </Dropdown>
             <Dropdown title="Who We Are">
               <Link to="/about">Our Team</Link>
+              <Link to="/our-approach">Our Approach</Link>
               <Link to="/blog">Blog</Link>
             </Dropdown>
             <Button asChild className="nav-cta">
@@ -206,11 +212,15 @@ function Navbar() {
               <Link to="/climbs">Climbs</Link>
               <Link to="/treks">Treks</Link>
               <Link to="/ski">Ski</Link>
+              <Link to="/regions">Regions</Link>
+              <Link to="/preparation-guide">Preparation Guide</Link>
+              <Link to="/faq">Frequently Asked Questions</Link>
               <Link className="mobile-field-work-link" to="/field-work/projects">
                 Field Work
               </Link>
               <FieldLinks mobile />
               <Link to="/about">Our Team</Link>
+              <Link to="/our-approach">Our Approach</Link>
               <Link to="/blog">Blog</Link>
               <Button asChild className="mt-5">
                 <Link to="/contact">
@@ -242,6 +252,10 @@ function Footer() {
               <Link to="/climbs">Climbs</Link>
               <Link to="/treks">Treks</Link>
               <Link to="/ski">Ski</Link>
+              <Link to="/regions">Regions</Link>
+              <Link to="/preparation-guide">Preparation Guide</Link>
+              <Link to="/faq">Frequently Asked Questions</Link>
+              <Link to="/our-approach">Our Approach</Link>
               <Link to="/about">Our Team</Link>
               <Link to="/blog">Blog</Link>
             </nav>

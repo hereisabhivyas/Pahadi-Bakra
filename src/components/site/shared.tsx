@@ -77,12 +77,14 @@ export function Hero({
   image = "hero",
   eyebrow,
   breadcrumb,
+  children,
 }: {
   title: string;
   description?: string;
   image?: string;
   eyebrow?: string;
   breadcrumb?: string;
+  children?: ReactNode;
 }) {
   return (
     <section className="page-hero">
@@ -94,6 +96,7 @@ export function Hero({
         <div className="eyebrow">{eyebrow ?? "The House of Explorers"}</div>
         <h1>{title}</h1>
         {description && <p>{description}</p>}
+        {children && <div className="hero-actions">{children}</div>}
       </div>
     </section>
   );
@@ -288,11 +291,20 @@ export function Accordion({
     </details>
   );
 }
-export function CTA({ title, button = "Let’s Work Together" }: { title: string; button?: string }) {
+export function CTA({
+  title,
+  text,
+  button = "Let’s Work Together",
+}: {
+  title: string;
+  text?: string;
+  button?: string;
+}) {
   return (
     <section className="cta-band">
       <div className="site-width">
         <h2>{title}</h2>
+        {text && <p>{text}</p>}
         <Button asChild>
           <Link to="/contact">
             {button}

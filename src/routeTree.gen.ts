@@ -14,10 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomJourneysRouteImport } from './routes/custom-journeys'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as OurApproachRouteImport } from './routes/our-approach'
 import { Route as PaymentPolicyRouteImport } from './routes/payment-policy'
+import { Route as PreparationGuideRouteImport } from './routes/preparation-guide'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SkiRouteImport } from './routes/ski'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ClimbsIndexRouteImport } from './routes/climbs.index'
@@ -26,6 +30,9 @@ import { Route as FieldWorkChhattisgarhClimbingInitiativeRouteImport } from './r
 import { Route as FieldWorkCollaborationsRouteImport } from './routes/field-work.collaborations'
 import { Route as FieldWorkGovernmentCollaborationRouteImport } from './routes/field-work.government-collaboration'
 import { Route as FieldWorkProjectsRouteImport } from './routes/field-work.projects'
+import { Route as RegionsIndexRouteImport } from './routes/regions.index'
+import { Route as RegionsSlugRouteImport } from './routes/regions.$slug'
+import { Route as SkiSlugRouteImport } from './routes/ski.$slug'
 import { Route as TreksIndexRouteImport } from './routes/treks.index'
 import { Route as TreksSlugRouteImport } from './routes/treks.$slug'
 
@@ -54,9 +61,24 @@ const CustomJourneysRoute = CustomJourneysRouteImport.update({
   path: '/custom-journeys',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurApproachRoute = OurApproachRouteImport.update({
+  id: '/our-approach',
+  path: '/our-approach',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaymentPolicyRoute = PaymentPolicyRouteImport.update({
   id: '/payment-policy',
   path: '/payment-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreparationGuideRoute = PreparationGuideRouteImport.update({
+  id: '/preparation-guide',
+  path: '/preparation-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -72,6 +94,11 @@ const SkiRoute = SkiRouteImport.update({
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   id: '/terms-and-conditions',
   path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -116,6 +143,21 @@ const FieldWorkProjectsRoute = FieldWorkProjectsRouteImport.update({
   path: '/field-work/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegionsIndexRoute = RegionsIndexRouteImport.update({
+  id: '/regions/',
+  path: '/regions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegionsSlugRoute = RegionsSlugRouteImport.update({
+  id: '/regions/$slug',
+  path: '/regions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkiSlugRoute = SkiSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => SkiRoute,
+} as any)
 const TreksIndexRoute = TreksIndexRouteImport.update({
   id: '/treks/',
   path: '/treks/',
@@ -133,19 +175,26 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/custom-journeys': typeof CustomJourneysRoute
+  '/faq': typeof FaqRoute
+  '/our-approach': typeof OurApproachRoute
   '/payment-policy': typeof PaymentPolicyRoute
+  '/preparation-guide': typeof PreparationGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/ski': typeof SkiRoute
+  '/ski': typeof SkiRouteWithChildren
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/thank-you': typeof ThankYouRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/climbs/$slug': typeof ClimbsSlugRoute
   '/field-work/chhattisgarh-climbing-initiative': typeof FieldWorkChhattisgarhClimbingInitiativeRoute
   '/field-work/collaborations': typeof FieldWorkCollaborationsRoute
   '/field-work/government-collaboration': typeof FieldWorkGovernmentCollaborationRoute
   '/field-work/projects': typeof FieldWorkProjectsRoute
+  '/regions/$slug': typeof RegionsSlugRoute
+  '/ski/$slug': typeof SkiSlugRoute
   '/treks/$slug': typeof TreksSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/climbs/': typeof ClimbsIndexRoute
+  '/regions/': typeof RegionsIndexRoute
   '/treks/': typeof TreksIndexRoute
 }
 export interface FileRoutesByTo {
@@ -154,19 +203,26 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/custom-journeys': typeof CustomJourneysRoute
+  '/faq': typeof FaqRoute
+  '/our-approach': typeof OurApproachRoute
   '/payment-policy': typeof PaymentPolicyRoute
+  '/preparation-guide': typeof PreparationGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/ski': typeof SkiRoute
+  '/ski': typeof SkiRouteWithChildren
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/thank-you': typeof ThankYouRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/climbs/$slug': typeof ClimbsSlugRoute
   '/field-work/chhattisgarh-climbing-initiative': typeof FieldWorkChhattisgarhClimbingInitiativeRoute
   '/field-work/collaborations': typeof FieldWorkCollaborationsRoute
   '/field-work/government-collaboration': typeof FieldWorkGovernmentCollaborationRoute
   '/field-work/projects': typeof FieldWorkProjectsRoute
+  '/regions/$slug': typeof RegionsSlugRoute
+  '/ski/$slug': typeof SkiSlugRoute
   '/treks/$slug': typeof TreksSlugRoute
   '/blog': typeof BlogIndexRoute
   '/climbs': typeof ClimbsIndexRoute
+  '/regions': typeof RegionsIndexRoute
   '/treks': typeof TreksIndexRoute
 }
 export interface FileRoutesById {
@@ -176,19 +232,26 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/custom-journeys': typeof CustomJourneysRoute
+  '/faq': typeof FaqRoute
+  '/our-approach': typeof OurApproachRoute
   '/payment-policy': typeof PaymentPolicyRoute
+  '/preparation-guide': typeof PreparationGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/ski': typeof SkiRoute
+  '/ski': typeof SkiRouteWithChildren
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/thank-you': typeof ThankYouRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/climbs/$slug': typeof ClimbsSlugRoute
   '/field-work/chhattisgarh-climbing-initiative': typeof FieldWorkChhattisgarhClimbingInitiativeRoute
   '/field-work/collaborations': typeof FieldWorkCollaborationsRoute
   '/field-work/government-collaboration': typeof FieldWorkGovernmentCollaborationRoute
   '/field-work/projects': typeof FieldWorkProjectsRoute
+  '/regions/$slug': typeof RegionsSlugRoute
+  '/ski/$slug': typeof SkiSlugRoute
   '/treks/$slug': typeof TreksSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/climbs/': typeof ClimbsIndexRoute
+  '/regions/': typeof RegionsIndexRoute
   '/treks/': typeof TreksIndexRoute
 }
 export interface FileRouteTypes {
@@ -199,19 +262,26 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/custom-journeys'
+    | '/faq'
+    | '/our-approach'
     | '/payment-policy'
+    | '/preparation-guide'
     | '/privacy-policy'
     | '/ski'
     | '/terms-and-conditions'
+    | '/thank-you'
     | '/blog/$slug'
     | '/climbs/$slug'
     | '/field-work/chhattisgarh-climbing-initiative'
     | '/field-work/collaborations'
     | '/field-work/government-collaboration'
     | '/field-work/projects'
+    | '/regions/$slug'
+    | '/ski/$slug'
     | '/treks/$slug'
     | '/blog/'
     | '/climbs/'
+    | '/regions/'
     | '/treks/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -220,19 +290,26 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/custom-journeys'
+    | '/faq'
+    | '/our-approach'
     | '/payment-policy'
+    | '/preparation-guide'
     | '/privacy-policy'
     | '/ski'
     | '/terms-and-conditions'
+    | '/thank-you'
     | '/blog/$slug'
     | '/climbs/$slug'
     | '/field-work/chhattisgarh-climbing-initiative'
     | '/field-work/collaborations'
     | '/field-work/government-collaboration'
     | '/field-work/projects'
+    | '/regions/$slug'
+    | '/ski/$slug'
     | '/treks/$slug'
     | '/blog'
     | '/climbs'
+    | '/regions'
     | '/treks'
   id:
     | '__root__'
@@ -241,19 +318,26 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/custom-journeys'
+    | '/faq'
+    | '/our-approach'
     | '/payment-policy'
+    | '/preparation-guide'
     | '/privacy-policy'
     | '/ski'
     | '/terms-and-conditions'
+    | '/thank-you'
     | '/blog/$slug'
     | '/climbs/$slug'
     | '/field-work/chhattisgarh-climbing-initiative'
     | '/field-work/collaborations'
     | '/field-work/government-collaboration'
     | '/field-work/projects'
+    | '/regions/$slug'
+    | '/ski/$slug'
     | '/treks/$slug'
     | '/blog/'
     | '/climbs/'
+    | '/regions/'
     | '/treks/'
   fileRoutesById: FileRoutesById
 }
@@ -263,19 +347,25 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
   CustomJourneysRoute: typeof CustomJourneysRoute
+  FaqRoute: typeof FaqRoute
+  OurApproachRoute: typeof OurApproachRoute
   PaymentPolicyRoute: typeof PaymentPolicyRoute
+  PreparationGuideRoute: typeof PreparationGuideRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  SkiRoute: typeof SkiRoute
+  SkiRoute: typeof SkiRouteWithChildren
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  ThankYouRoute: typeof ThankYouRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ClimbsSlugRoute: typeof ClimbsSlugRoute
   FieldWorkChhattisgarhClimbingInitiativeRoute: typeof FieldWorkChhattisgarhClimbingInitiativeRoute
   FieldWorkCollaborationsRoute: typeof FieldWorkCollaborationsRoute
   FieldWorkGovernmentCollaborationRoute: typeof FieldWorkGovernmentCollaborationRoute
   FieldWorkProjectsRoute: typeof FieldWorkProjectsRoute
+  RegionsSlugRoute: typeof RegionsSlugRoute
   TreksSlugRoute: typeof TreksSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ClimbsIndexRoute: typeof ClimbsIndexRoute
+  RegionsIndexRoute: typeof RegionsIndexRoute
   TreksIndexRoute: typeof TreksIndexRoute
 }
 
@@ -316,11 +406,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomJourneysRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-approach': {
+      id: '/our-approach'
+      path: '/our-approach'
+      fullPath: '/our-approach'
+      preLoaderRoute: typeof OurApproachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/payment-policy': {
       id: '/payment-policy'
       path: '/payment-policy'
       fullPath: '/payment-policy'
       preLoaderRoute: typeof PaymentPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preparation-guide': {
+      id: '/preparation-guide'
+      path: '/preparation-guide'
+      fullPath: '/preparation-guide'
+      preLoaderRoute: typeof PreparationGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -342,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/terms-and-conditions'
       fullPath: '/terms-and-conditions'
       preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -400,6 +518,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FieldWorkProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/regions/': {
+      id: '/regions/'
+      path: '/regions'
+      fullPath: '/regions/'
+      preLoaderRoute: typeof RegionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regions/$slug': {
+      id: '/regions/$slug'
+      path: '/regions/$slug'
+      fullPath: '/regions/$slug'
+      preLoaderRoute: typeof RegionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ski/$slug': {
+      id: '/ski/$slug'
+      path: '/$slug'
+      fullPath: '/ski/$slug'
+      preLoaderRoute: typeof SkiSlugRouteImport
+      parentRoute: typeof SkiRoute
+    }
     '/treks/': {
       id: '/treks/'
       path: '/treks'
@@ -417,16 +556,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface SkiRouteChildren {
+  SkiSlugRoute: typeof SkiSlugRoute
+}
+
+const SkiRouteChildren: SkiRouteChildren = {
+  SkiSlugRoute: SkiSlugRoute,
+}
+
+const SkiRouteWithChildren = SkiRoute._addFileChildren(SkiRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
   CustomJourneysRoute: CustomJourneysRoute,
+  FaqRoute: FaqRoute,
+  OurApproachRoute: OurApproachRoute,
   PaymentPolicyRoute: PaymentPolicyRoute,
+  PreparationGuideRoute: PreparationGuideRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  SkiRoute: SkiRoute,
+  SkiRoute: SkiRouteWithChildren,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
+  ThankYouRoute: ThankYouRoute,
   BlogSlugRoute: BlogSlugRoute,
   ClimbsSlugRoute: ClimbsSlugRoute,
   FieldWorkChhattisgarhClimbingInitiativeRoute:
@@ -434,9 +587,11 @@ const rootRouteChildren: RootRouteChildren = {
   FieldWorkCollaborationsRoute: FieldWorkCollaborationsRoute,
   FieldWorkGovernmentCollaborationRoute: FieldWorkGovernmentCollaborationRoute,
   FieldWorkProjectsRoute: FieldWorkProjectsRoute,
+  RegionsSlugRoute: RegionsSlugRoute,
   TreksSlugRoute: TreksSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ClimbsIndexRoute: ClimbsIndexRoute,
+  RegionsIndexRoute: RegionsIndexRoute,
   TreksIndexRoute: TreksIndexRoute,
 }
 export const routeTree = rootRouteImport

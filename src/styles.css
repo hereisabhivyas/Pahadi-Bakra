@@ -2914,3 +2914,334 @@ select {
 .peak-marker.is-selected {
   z-index: 5;
 }
+
+.region-intro {
+  max-width: 860px;
+  margin: 0 0 40px;
+  color: var(--muted-foreground);
+  font-size: 1.1rem;
+}
+.region-map-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+.region-map {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--stone);
+  background: var(--card);
+}
+.region-map-bg {
+  fill: var(--card);
+}
+.region-map-grid line {
+  stroke: var(--stone);
+  stroke-width: 1;
+}
+.region-map-ridge {
+  fill: none;
+  stroke: color-mix(in oklab, var(--primary) 36%, var(--stone));
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+.region-pin {
+  cursor: pointer;
+}
+.region-pin circle {
+  fill: var(--primary);
+  stroke: var(--card);
+  stroke-width: 3;
+}
+.region-pin .halo {
+  fill: color-mix(in oklab, var(--primary) 15%, transparent);
+  stroke: none;
+}
+.region-pin.is-active circle:first-child {
+  fill: var(--summit);
+}
+.region-pin text {
+  fill: var(--summit);
+  font: 600 12px var(--font-sans);
+}
+.region-map-legend {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.region-map-legend a {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--primary);
+  background: var(--card);
+}
+.region-map-legend span,
+.region-card-tagline,
+.map-caption {
+  color: var(--muted-foreground);
+}
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.region-card {
+  min-width: 0;
+  padding-bottom: 22px;
+  border: 1px solid var(--stone);
+  background: var(--card);
+}
+.region-card-image {
+  position: relative;
+  display: block;
+  height: 220px;
+  overflow: hidden;
+  background: var(--stone);
+}
+.region-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.region-card-image .trip-region {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+.region-card h3,
+.region-card-tagline,
+.region-card-facts,
+.region-card > .text-link {
+  margin-inline: 20px;
+}
+.region-card h3 {
+  margin-top: 20px;
+  margin-bottom: 4px;
+}
+.region-card-tagline {
+  margin-top: 0;
+}
+.region-card-facts {
+  min-height: 92px;
+  padding-left: 20px;
+  color: var(--muted-foreground);
+  line-height: 1.8;
+}
+.region-facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--stone);
+  gap: 18px;
+}
+.region-facts dt,
+.fact-label {
+  margin-bottom: 6px;
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.region-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.region-overview,
+.region-logistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.region-overview p,
+.region-logistics p {
+  color: var(--muted-foreground);
+}
+.region-recce,
+.region-warning {
+  width: min(1280px, calc(100% - 112px));
+  margin: 20px auto;
+  padding: 14px 18px;
+  border-left: 3px solid var(--primary);
+  background: var(--card);
+}
+.region-warning {
+  margin: 20px 0 0;
+}
+.map-caption {
+  margin-top: 12px;
+  font-size: 0.8rem;
+}
+.region-trips th small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.type-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--stone);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+.type-ski {
+  color: var(--snow);
+  background: var(--slate);
+}
+.soon {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+.prep-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.prep-nav {
+  position: sticky;
+  top: 130px;
+  display: grid;
+  gap: 8px;
+}
+.prep-nav a {
+  padding: 8px 12px;
+  border-left: 2px solid var(--stone);
+}
+.prep-nav a:hover,
+.prep-nav a:focus-visible {
+  border-color: var(--primary);
+}
+.prep-section {
+  margin-bottom: 42px;
+}
+.faq-layout {
+  max-width: 900px;
+}
+.faq-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  padding: 12px 16px;
+  border: 1px solid var(--stone);
+  background: var(--card);
+}
+.faq-search svg {
+  width: 18px;
+  color: var(--muted-foreground);
+}
+.faq-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.faq-group {
+  margin-bottom: 36px;
+}
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.approach-grid article {
+  padding: 28px;
+  border: 1px solid var(--stone);
+  background: var(--card);
+}
+.approach-grid h2 {
+  margin: 12px 0;
+  font-size: 32px;
+}
+.approach-grid p {
+  margin-bottom: 0;
+  color: var(--muted-foreground);
+}
+.approach-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--stone);
+  list-style: none;
+  font-weight: 600;
+}
+.ski-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ski-card {
+  display: grid;
+  gap: 10px;
+  padding: 26px;
+  border: 1px solid var(--stone);
+  background: var(--card);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.ski-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+.ski-card h3,
+.ski-card p {
+  margin: 0;
+}
+.ski-card p {
+  color: var(--muted-foreground);
+}
+.thank-you {
+  max-width: 760px;
+  padding-block: 140px;
+}
+.thank-you h1 {
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .region-map-wrap,
+  .region-overview,
+  .region-logistics,
+  .prep-layout {
+    grid-template-columns: 1fr;
+  }
+  .region-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .region-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .prep-nav {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .region-grid,
+  .region-facts,
+  .approach-grid,
+  .ski-grid {
+    grid-template-columns: 1fr;
+  }
+  .region-facts {
+    gap: 14px;
+  }
+  .region-recce {
+    width: calc(100% - 32px);
+  }
+  .prep-nav {
+    grid-template-columns: 1fr;
+  }
+  .approach-numbers {
+    display: grid;
+  }
+}

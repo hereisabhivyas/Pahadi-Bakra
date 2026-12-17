@@ -23,7 +23,12 @@ describe("Expedition business rules", () => {
   it("29–0 day cancellation is 100%", () => expect(cancellationRules[3]?.percent).toBe(100));
   it("Ladakh filtering includes cross-region expeditions", async () => {
     const result = await getTrips({ type: "trek", region: "Ladakh" });
-    expect(result.map((t) => t.slug)).toEqual(["kang-la", "poat-la", "rumtse-to-korzok"]);
+    expect(result.map((t) => t.slug)).toEqual([
+      "kang-la",
+      "poat-la",
+      "rumtse-to-korzok",
+      "parang-la-spiti-to-rupshu",
+    ]);
   });
   it("enquiries require valid email and consent", () => {
     const data = {

@@ -5,6 +5,9 @@ import { projects } from "@/data/projects";
 import { governmentProjects } from "@/data/governmentProjects";
 import { blogPosts } from "@/data/blog";
 import { peaks, valleys } from "@/data/peaks";
+import { regionTripRecords } from "@/data/regionTrips";
+import { regions } from "@/data/regions";
+import { documentDefaults } from "@/data/siteConfig";
 import { submitEnquiryByEmail } from "./submit-enquiry";
 import type {
   Enquiry,
@@ -16,6 +19,7 @@ import type {
   BlogPost,
   Peak,
   Valley,
+  Region,
 } from "@/types";
 const apiUrl = import.meta.env["VITE_API_URL"]?.replace(/\/$/, "");
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -44,16 +48,28 @@ export async function getTrips(
     if (filters.region) params.set("region", filters.region);
     return request<Trip[]>(`trips?${params}`);
   }
-  return trips.filter(
+  const allTrips: Trip[] = [
+    ...trips,
+    ...regionTripRecords.map((trip) => ({
+      ...documentDefaults,
+      id: trip.slug,
+      ...trip,
+    })),
+  ];
+  return allTrips.filter(
     (t) =>
       t.published &&
       (!filters.type || t.type === filters.type) &&
-      (!filters.region || t.region.includes(filters.region)),
+      (!filters.region || t.region.includes(filters.region) || t.regions?.includes(filters.region)),
   );
 }
 export async function getTripBySlug(slug: string): Promise<Trip | null> {
   if (apiUrl) return request<Trip>(`trips/${encodeURIComponent(slug)}`);
-  return trips.find((t) => t.slug === slug && t.published) ?? null;
+  return (await getTrips()).find((t) => t.slug === slug && t.published) ?? null;
+}
+export async function getRegions(): Promise<Region[]> {
+  if (apiUrl) return request<Region[]>("regions");
+  return regions;
 }
 export async function getGuides(): Promise<Guide[]> {
   if (apiUrl) return request<Guide[]>("guides");
@@ -101,6 +117,11 @@ export const tripsQuery = (filters: { type?: TripType; region?: string } = {}) =
     queryFn: () => getTrips(filters),
     staleTime: 300000,
   });
+export const regionsQuery = queryOptions({
+  queryKey: ["regions"],
+  queryFn: getRegions,
+  staleTime: 300000,
+});
 export const tripQuery = (slug: string) =>
   queryOptions({ queryKey: ["trip", slug], queryFn: () => getTripBySlug(slug), staleTime: 300000 });
 export const guidesQuery = queryOptions({

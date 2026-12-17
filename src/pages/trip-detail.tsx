@@ -29,7 +29,8 @@ export function PriceCard({ trip }: { trip: Trip }) {
       </div>
       <Button asChild>
         <Link to="/contact" search={{ trip: trip.slug }}>
-          Enquire About This {trip.type === "climb" ? "Climb" : "Trek"}
+          Enquire About This{" "}
+          {trip.type === "climb" ? "Climb" : trip.type === "ski" ? "Ski Tour" : "Trek"}
           <ArrowUpRight />
         </Link>
       </Button>
@@ -81,7 +82,13 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
         title={trip.name}
         description={trip.description}
         image={trip.image}
-        eyebrow={`${trip.region} · ${trip.type === "climb" ? "Climbing expedition" : "Wilderness trek"}`}
+        eyebrow={`${trip.region} · ${
+          trip.type === "climb"
+            ? "Climbing expedition"
+            : trip.type === "ski"
+              ? "Ski tour"
+              : "Wilderness trek"
+        }`}
         breadcrumb={trip.name}
       />
       <div className="site-width">
@@ -121,7 +128,7 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
               <h2>Overview</h2>
               <p>{trip.overview ?? trip.description}</p>
               <h3 className="mt-8 mb-4">What to expect</h3>
-              <p>{copy.trip.expect}</p>
+              <p>{trip.expect ?? copy.trip.expect}</p>
             </section>
             <section className="detail-section" id="itinerary">
               <h2>Detailed itinerary</h2>
@@ -129,11 +136,16 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
                 <>
                   <p className="mb-6">{copy.trip.itineraryNote}</p>
                   {trip.itinerary.map((day) => (
-                    <Accordion key={day.day} title={`Day ${day.day} · ${day.title}`}>
+                    <Accordion
+                      key={day.day}
+                      title={`Day ${day.dayLabel ?? day.day} · ${day.title}`}
+                    >
                       <span className="flex items-center gap-2">
                         <Check className="size-3 text-primary" />
                         {day.elevation}
                       </span>
+                      {day.walking && <p>Walking: {day.walking}</p>}
+                      {day.overnight && <p>Overnight: {day.overnight}</p>}
                       {day.description && <p>{day.description}</p>}
                     </Accordion>
                   ))}
