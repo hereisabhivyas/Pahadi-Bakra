@@ -89,7 +89,9 @@ test("homepage lineup map renders MapLibre with peak hover popup", async ({ page
   await page.goto("/");
   const lineup = page.locator("section.lineup-section");
   await expect(lineup).toBeVisible();
-  await expect(lineup.locator(".home-map-stage")).toBeVisible();
+  const mapStage = lineup.locator(".home-map-stage");
+  await expect(mapStage).toBeVisible();
+  await mapStage.scrollIntoViewIfNeeded();
   await expect(page.locator(".maplibregl-canvas")).toBeVisible({ timeout: 15000 });
   await expect(
     page.getByRole("application", { name: /interactive flat satellite map/i }),

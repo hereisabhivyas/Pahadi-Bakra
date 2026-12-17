@@ -1,4 +1,5 @@
 import chhattisgarh from "@/assets/chhattisgarh.webp";
+import chhattisgarhMobile from "@/assets/chhattisgarh-mobile.webp";
 import consolation from "@/assets/consolation.webp";
 import custom from "@/assets/custom.webp";
 import deepak from "@/assets/deepak.webp";
@@ -42,15 +43,15 @@ import customGallery13 from "@/assets/custom-gallery-13.webp";
  * To replace a photo, update its local file or change only the entry here.
  * TODO: owner to supply dedicated photos for Kolahoi, Barafsar, Kang La, Poat La and Duhangan Col.
  */
-const square = { width: 1024, height: 1024 };
+const square = { width: 800, height: 800 };
 const portrait = { width: 500, height: 800 };
 
 export const images = {
   customBanner: {
     src: customBanner,
     alt: "Pahadi Bakra expedition team preparing packs and camp equipment in a Himalayan meadow",
-    width: 1600,
-    height: 1067,
+    width: 1440,
+    height: 960,
   },
   customCulture: {
     src: customCulture,
@@ -134,9 +135,11 @@ export const images = {
   },
   hero: {
     src: chhattisgarh,
+    srcSet: `${chhattisgarhMobile} 800w, ${chhattisgarh} 1600w`,
+    sizes: "100vw",
     alt: "Snow-covered Himalayan summit rising above a shadowed valley under a deep blue sky",
-    width: 1920,
-    height: 1280,
+    width: 1600,
+    height: 1067,
   },
   climbs: {
     src: climber,
@@ -160,9 +163,11 @@ export const images = {
   },
   field: {
     src: chhattisgarh,
+    srcSet: `${chhattisgarhMobile} 800w, ${chhattisgarh} 1600w`,
+    sizes: "(max-width: 800px) 100vw, 50vw",
     alt: "High Himalayan terrain explored by the Pahadi Bakra field team",
-    width: 1920,
-    height: 1280,
+    width: 1600,
+    height: 1067,
   },
   jagatsukh: {
     src: jagatsukh,
@@ -198,7 +203,7 @@ export const images = {
   inayat: { src: inayat, alt: "Inayat, rock and alpine guide from Kashmir", ...portrait },
   ravi: { src: ravi, alt: "Ravi Singh, rock guide at the Deshdekha Climbing Sector", ...portrait },
   deepak: { src: deepak, alt: "Deepak Thakur, logistics manager", ...portrait },
-  logo: { src: logo, alt: "Pahadi Bakra emblem", width: 400, height: 200 },
+  logo: { src: logo, alt: "Pahadi Bakra emblem", width: 200, height: 200 },
 } satisfies Record<string, ImageAsset>;
 
 export type ImageKey = keyof typeof images;

@@ -40,10 +40,13 @@ export function Photo({
   return (
     <img
       src={data.src}
+      srcSet={data.srcSet}
+      sizes={data.sizes}
       alt={data.alt}
       width={data.width}
       height={data.height}
       loading={eager ? "eager" : "lazy"}
+      decoding={eager ? "sync" : "async"}
       fetchPriority={eager ? "high" : "auto"}
       className={className}
     />

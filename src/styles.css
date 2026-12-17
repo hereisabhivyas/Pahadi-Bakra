@@ -1,11 +1,10 @@
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/700.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @source "../src";
@@ -48,8 +47,8 @@
   --slate: oklch(0.369 0.045 249);
   --snow: oklch(0.963 0.007 87);
   --stone: oklch(0.907 0.015 88);
-  --primary: oklch(0.585 0.153 44);
-  --muted-foreground: oklch(0.554 0.026 250);
+  --primary: oklch(0.515 0.153 42);
+  --muted-foreground: oklch(0.46 0.03 250);
   --background: var(--snow);
   --foreground: var(--summit);
   --card: oklch(0.989 0.003 87);
@@ -181,7 +180,8 @@
   gap: 13px;
   font-size: 12px;
   font-weight: 600;
-  padding-bottom: 6px;
+  min-height: 36px;
+  padding-block: 6px;
   border-bottom: 1px solid var(--primary);
 }
 .text-link svg {
@@ -211,20 +211,33 @@
   box-shadow: var(--header-shadow);
 }
 .contact-bar {
-  height: 34px;
+  min-height: 36px;
   border-bottom: 1px solid color-mix(in oklab, var(--snow) 20%, transparent);
-  font-size: 10px;
+  font-size: 11px;
 }
 .contact-bar .site-width {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
+  min-height: 36px;
+}
+.contact-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding-block: 4px;
 }
 .social-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
+}
+.social-links a,
+.social-links span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 28px;
 }
 .social-links svg {
   width: 13px;
@@ -544,7 +557,7 @@
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 .filter-chips button {
   border: 1px solid var(--stone);
@@ -552,7 +565,7 @@
   background: transparent;
   padding: 9px 17px;
   font-size: 11px;
-  height: 36px;
+  min-height: 40px;
 }
 .filter-chips button[aria-pressed="true"] {
   background: var(--summit);
@@ -819,11 +832,18 @@
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 12px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding-block: 4px;
 }
 .footer p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--stone);
 }
 .footer-bottom {
@@ -831,14 +851,21 @@
   padding-block: 22px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--stone);
 }
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 23px;
+  gap: 12px;
+}
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding-inline: 4px;
 }
 .whatsapp-button {
   position: fixed;
@@ -2084,22 +2111,6 @@ select {
 }
 
 /* ---------- Peak map (MapLibre) ---------- */
-.peakmap-head {
-  background: var(--summit);
-  color: var(--snow);
-  padding: 8.5rem 0 3rem;
-}
-.peakmap-head h1 {
-  font-family: var(--font-display, inherit);
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  line-height: 1.05;
-  margin: 0.4rem 0 1rem;
-}
-.peakmap-head p {
-  max-width: 44rem;
-  opacity: 0.85;
-  line-height: 1.6;
-}
 .peakmap-stage {
   position: relative;
   height: clamp(560px, 82vh, 820px);
@@ -2166,8 +2177,8 @@ select {
 .peakmap-hud-btn {
   display: grid;
   place-items: center;
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -2376,528 +2387,9 @@ select {
   border-radius: 8px;
 }
 
-/* Hover preview popup card */
-.peak-hover-anchor {
-  position: absolute;
-  z-index: 6;
-  pointer-events: none;
-}
-.peak-hover-card {
-  position: relative;
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--card);
-  color: var(--summit);
-  border: 1px solid color-mix(in oklab, var(--summit) 14%, transparent);
-  box-shadow: 0 24px 56px rgba(10, 18, 28, 0.44);
-  pointer-events: auto;
-}
-.peak-hover-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: var(--summit);
-  overflow: hidden;
-}
-.peak-hover-hero {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.peak-hover-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(12, 22, 34, 0.78) 0%,
-    rgba(12, 22, 34, 0.14) 55%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-.peak-hover-badges {
-  position: absolute;
-  inset: auto 0.65rem 0.55rem 0.65rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.peak-hover-kind,
-.peak-hover-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.24rem 0.58rem;
-  border-radius: 999px;
-  background: rgba(15, 27, 40, 0.78);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(247, 245, 240, 0.18);
-  color: var(--snow);
-  font-size: 0.68rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.peak-hover-kind svg,
-.peak-hover-count svg {
-  width: 11px;
-  height: 11px;
-  color: var(--primary);
-}
-.peak-hover-count svg {
-  color: var(--snow);
-}
-.peak-hover-thumbs {
-  display: flex;
-  gap: 4px;
-  padding: 6px 8px;
-  background: var(--summit);
-}
-.peak-hover-thumbs button {
-  flex: 1;
-  max-width: 68px;
-  height: 36px;
-  padding: 0;
-  border: 1.5px solid transparent;
-  border-radius: 4px;
-  overflow: hidden;
-  opacity: 0.68;
-  cursor: pointer;
-  background: var(--slate);
-  transition:
-    opacity 0.16s ease,
-    border-color 0.16s ease,
-    transform 0.16s ease;
-}
-.peak-hover-thumbs button:hover {
-  opacity: 0.95;
-}
-.peak-hover-thumbs button.is-active {
-  border-color: var(--primary);
-  opacity: 1;
-}
-.peak-hover-thumbs img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.peak-hover-body {
-  padding: 0.85rem 0.95rem 0.9rem;
-}
-.peak-hover-eyebrow {
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-.peak-hover-body h4 {
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.45rem;
-  line-height: 1.12;
-  margin: 0.22rem 0 0.35rem;
-  color: var(--summit);
-}
-.peak-hover-body p {
-  font-size: 0.77rem;
-  line-height: 1.5;
-  color: var(--muted-foreground);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.peak-hover-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--stone);
-}
-.peak-hover-trip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  color: var(--slate);
-  font-weight: 500;
-}
-.peak-hover-trip svg {
-  width: 13px;
-  height: 13px;
-  color: var(--primary);
-}
-.peak-hover-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  padding: 0.34rem 0.72rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--summit);
-  color: var(--snow);
-  font-size: 0.71rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.18s ease;
-}
-.peak-hover-cta svg {
-  width: 12px;
-  height: 12px;
-}
-.peak-hover-cta:hover {
-  background: var(--primary);
-}
-
-/* Detail sidebar panel */
-.peakmap-panel {
-  position: absolute;
-  z-index: 7;
-  top: 1rem;
-  right: 1rem;
-  bottom: 1rem;
-  width: min(25rem, calc(100% - 2rem));
-  overflow-y: auto;
-  border-radius: 10px;
-  background: var(--snow);
-  color: var(--summit);
-  box-shadow: 0 20px 56px rgba(10, 18, 28, 0.45);
-}
-.peakmap-close {
-  position: absolute;
-  z-index: 2;
-  top: 0.7rem;
-  right: 0.7rem;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid rgba(247, 245, 240, 0.22);
-  border-radius: 999px;
-  background: rgba(15, 27, 40, 0.78);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-.peakmap-close svg {
-  width: 16px;
-  height: 16px;
-}
-.peakmap-close:hover {
-  background: var(--primary);
-  transform: rotate(90deg);
-}
-.peakmap-gallery-main {
-  display: block;
-  width: 100%;
-  height: 13rem;
-  object-fit: cover;
-}
-.peakmap-thumbs {
-  display: flex;
-  gap: 0.35rem;
-  padding: 0.4rem;
-  background: var(--summit);
-}
-.peakmap-thumbs button {
-  width: 3.6rem;
-  height: 2.4rem;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  overflow: hidden;
-  opacity: 0.68;
-  cursor: pointer;
-  transition:
-    opacity 0.18s ease,
-    border-color 0.18s ease;
-}
-.peakmap-thumbs button:hover {
-  opacity: 0.95;
-}
-.peakmap-thumbs button.is-active {
-  border-color: var(--primary);
-  opacity: 1;
-}
-.peakmap-thumbs img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.peakmap-panel-body {
-  padding: 1.25rem 1.35rem 1.65rem;
-}
-.peakmap-panel-body h2 {
-  font-size: 1.95rem;
-  line-height: 1.1;
-  margin: 0.35rem 0 0.45rem;
-  outline: none;
-}
-.peakmap-section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 1.05rem;
-  margin: 1.45rem 0 0.65rem;
-}
-.peakmap-section-title svg {
-  width: 15px;
-  height: 15px;
-  color: var(--primary);
-}
-.peakmap-panel-body p {
-  line-height: 1.6;
-  margin-bottom: 0.85rem;
-}
-.peakmap-elev {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 1.22rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.peakmap-elev svg {
-  width: 17px;
-  height: 17px;
-  color: var(--primary);
-}
-.peakmap-elev span {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.peakmap-note {
-  font-size: 0.78rem;
-  color: var(--muted-foreground);
-  font-style: italic;
-}
-.peakmap-video {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 6px;
-  background: var(--summit);
-  margin-bottom: 0.6rem;
-  border: 0;
-  overflow: hidden;
-}
-.peakmap-video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.peakmap-video-facade {
-  cursor: pointer;
-  padding: 0;
-}
-.peakmap-video-facade img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.8;
-}
-.peakmap-play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-}
-.peakmap-play svg {
-  width: 3.3rem;
-  height: 3.3rem;
-  padding: 0.9rem;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 26%, transparent);
-  transition: transform 0.2s ease;
-}
-.peakmap-video-facade:hover .peakmap-play svg {
-  transform: scale(1.08);
-}
-.peakmap-video-title {
-  position: absolute;
-  left: 0.7rem;
-  bottom: 0.5rem;
-  color: #fff;
-  font-size: 0.8rem;
-}
-.peakmap-video-empty {
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  color: var(--snow);
-  font-size: 0.8rem;
-  text-align: center;
-  background: repeating-linear-gradient(
-    135deg,
-    var(--summit),
-    var(--summit) 10px,
-    var(--slate) 10px,
-    var(--slate) 20px
-  );
-}
-.peakmap-trips {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem;
-}
-.peakmap-trips a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--stone);
-  text-decoration: none;
-  color: var(--summit);
-  transition: color 0.18s ease;
-}
-.peakmap-trips a svg {
-  width: 15px;
-  height: 15px;
-  color: var(--primary);
-  flex: none;
-  transition: transform 0.18s ease;
-}
-.peakmap-trips a:hover {
-  color: var(--primary);
-}
-.peakmap-trips a:hover svg {
-  transform: translate(2px, -2px);
-}
-.peakmap-panel-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.7rem 1.25rem;
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--snow);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-.peakmap-panel-cta svg {
-  width: 15px;
-  height: 15px;
-}
-.peakmap-panel-cta:hover {
-  background: var(--summit);
-  transform: translateY(-1px);
-}
-.peakmap-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
-  gap: 1rem;
-}
-.peakmap-list-item {
-  display: flex;
-  gap: 0.85rem;
-  align-items: center;
-  padding: 0.65rem 0.8rem 0.65rem 0.65rem;
-  text-align: left;
-  background: #fff;
-  border: 1px solid var(--stone);
-  border-radius: 8px;
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.peakmap-list-item:hover,
-.peakmap-list-item.is-selected {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px color-mix(in oklab, var(--summit) 8%, transparent);
-}
-.peakmap-list-item img {
-  width: 4.1rem;
-  height: 4.1rem;
-  border-radius: 6px;
-  object-fit: cover;
-  flex: none;
-}
-.peakmap-list-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  flex: 1;
-  min-width: 0;
-  font-size: 0.8rem;
-  color: var(--muted-foreground);
-}
-.peakmap-list-text strong {
-  color: var(--summit);
-  font-size: 0.95rem;
-}
-.peakmap-list-text span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-.peakmap-list-text span svg {
-  width: 12px;
-  height: 12px;
-  color: var(--primary);
-  flex: none;
-}
-.peakmap-list-arrow {
-  width: 15px;
-  height: 15px;
-  color: var(--muted-foreground);
-  flex: none;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-.peakmap-list-item:hover .peakmap-list-arrow {
-  color: var(--primary);
-  transform: translate(2px, -2px);
-}
-@media (max-width: 899px) {
-  .peakmap-panel {
-    top: auto;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    width: auto;
-    max-height: 62%;
-  }
-  .peakmap-gallery-main {
-    height: 9rem;
-  }
-  .peak-hover-card {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .peak-marker-badge,
-  .peak-marker-label,
-  .peakmap-close,
-  .peakmap-list-item {
+  .peak-marker-label {
     transition: none;
   }
 }

@@ -11,6 +11,9 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import displayFontUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url";
+import sansFontUrl from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+import sansSemiFontUrl from "@fontsource/inter/files/inter-latin-600-normal.woff2?url";
 import { SiteLayout } from "@/components/site-layout";
 import { Button } from "@/components/ui/button";
 
@@ -85,6 +88,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: displayFontUrl,
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: sansFontUrl,
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: sansSemiFontUrl,
+        crossOrigin: "anonymous",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],

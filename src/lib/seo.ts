@@ -1,5 +1,21 @@
 import { imageFor } from "@/data/images";
 import { siteConfig } from "@/data/siteConfig";
+
+const DEFAULT_SITE_URL = "https://pahadibakra.com";
+
+function getSiteOrigin(): string {
+  const configured = import.meta.env["VITE_SITE_URL"]?.trim();
+  const base = configured && /^https?:\/\//i.test(configured) ? configured : DEFAULT_SITE_URL;
+  return base.replace(/\/$/, "");
+}
+
+export function absoluteUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const origin = getSiteOrigin();
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return normalized === "/" ? `${origin}/` : `${origin}${normalized}`;
+}
+
 export function pageHead(
   title: string,
   description: string,
@@ -8,7 +24,9 @@ export function pageHead(
   noindex = false,
 ) {
   const fullTitle = `${title} | Pahadi Bakra Adventure`;
-  const image = imageKey ? imageFor(imageKey).src : undefined;
+  const canonical = absoluteUrl(path);
+  const rawImage = imageKey ? imageFor(imageKey).src : undefined;
+  const image = rawImage && !rawImage.startsWith("data:") ? absoluteUrl(rawImage) : undefined;
   return {
     meta: [
       { title: fullTitle },
@@ -16,9 +34,9 @@ export function pageHead(
       { property: "og:title", content: fullTitle },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: path },
+      { property: "og:url", content: canonical },
       { name: "twitter:card", content: "summary_large_image" },
-      ...(image?.startsWith("https://")
+      ...(image
         ? [
             { property: "og:image", content: image },
             { name: "twitter:image", content: image },
@@ -26,14 +44,15 @@ export function pageHead(
         : []),
       ...(noindex ? [{ name: "robots", content: "noindex, nofollow" }] : []),
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: canonical }],
   };
 }
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
   name: siteConfig.name,
-  url: "https://pahadibakra.com",
+  url: DEFAULT_SITE_URL,
   telephone: siteConfig.phone,
   email: siteConfig.email,
   address: {

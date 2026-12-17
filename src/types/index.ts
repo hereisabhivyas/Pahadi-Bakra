@@ -7,6 +7,8 @@ export interface Document {
 }
 export interface ImageAsset {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   width: number;
   height: number;

@@ -8,6 +8,9 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
   },
+  build: {
+    sourcemap: true,
+  },
   plugins: [tanstackStart({ server: { entry: "server" } }), react(), tailwindcss(), nitro()],
   resolve: {
     tsconfigPaths: true,

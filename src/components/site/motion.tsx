@@ -12,26 +12,41 @@ import { useRouterState } from "@tanstack/react-router";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+// Remains false for SSR and the initial hydration pass so above-the-fold content paints
+// immediately without waiting for JS hydration, then enables route transition motion afterward.
+let hasHydratedClient = false;
+
 /** Lenis inertial scrolling on pointer devices only; disabled for reduced motion and touch. */
 export function SmoothScroll() {
   const reduce = useReducedMotion();
   useEffect(() => {
+    hasHydratedClient = true;
     if (reduce || window.matchMedia("(pointer: coarse)").matches) return;
     let frame = 0;
+    let cancelled = false;
     let destroy = () => {};
-    void import("lenis").then(({ default: Lenis }) => {
-      const lenis = new Lenis({ duration: 0.9, smoothWheel: true });
-      const raf = (t: number) => {
-        lenis.raf(t);
+    const start = () => {
+      if (cancelled) return;
+      void import("lenis").then(({ default: Lenis }) => {
+        if (cancelled) return;
+        const lenis = new Lenis({ duration: 0.9, smoothWheel: true });
+        const raf = (t: number) => {
+          lenis.raf(t);
+          frame = requestAnimationFrame(raf);
+        };
         frame = requestAnimationFrame(raf);
-      };
-      frame = requestAnimationFrame(raf);
-      destroy = () => {
-        cancelAnimationFrame(frame);
-        lenis.destroy();
-      };
-    });
-    return () => destroy();
+        destroy = () => {
+          cancelAnimationFrame(frame);
+          lenis.destroy();
+        };
+      });
+    };
+    const timer = window.setTimeout(start, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      destroy();
+    };
   }, [reduce]);
   return null;
 }
@@ -58,14 +73,18 @@ export function RouteChangeEffects() {
   return null;
 }
 
-/** Fade/slide wrapper for each page. Keyed by pathname so it replays per route. */
+/** Fade/slide wrapper for each page. Instant on initial SSR paint; animated on route changes. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
+  const [animateEntry] = useState(() => hasHydratedClient);
+  if (!animateEntry || reduce) {
+    return <div>{children}</div>;
+  }
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease }}
+      transition={{ duration: 0.35, ease }}
     >
       {children}
     </motion.div>
@@ -85,7 +104,7 @@ export function Reveal({
   stagger?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const y = reduce ? 0 : 24;
+  const y = reduce ? 0 : 20;
   if (stagger) {
     return (
       <motion.div
@@ -105,10 +124,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.6, ease, delay }}
+      transition={{ duration: 0.5, ease, delay }}
     >
       {children}
     </motion.div>
@@ -128,8 +147,8 @@ export function RevealItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: reduce ? 0 : 24 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+        hidden: { opacity: 0, y: reduce ? 0 : 20 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
       }}
     >
       {children}
@@ -137,21 +156,26 @@ export function RevealItem({
   );
 }
 
-/** Headline that reveals line by line with a masked slide-up. */
+/** Headline lines: immediately visible in SSR/first paint; animates on client route navigation. */
 export function LineReveal({ lines, as: Tag = "h1" }: { lines: string[]; as?: "h1" | "h2" }) {
   const reduce = useReducedMotion();
+  const [animateEntry] = useState(() => hasHydratedClient);
   return (
     <Tag>
       {lines.map((line, i) => (
         <span className="line-mask" key={line}>
-          <motion.span
-            className="line-inner"
-            initial={{ y: reduce ? 0 : "105%", opacity: reduce ? 0 : 1 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease, delay: 0.15 + i * 0.12 }}
-          >
-            {line}
-          </motion.span>
+          {!animateEntry || reduce ? (
+            <span className="line-inner">{line}</span>
+          ) : (
+            <motion.span
+              className="line-inner"
+              initial={{ y: "105%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.65, ease, delay: 0.08 + i * 0.09 }}
+            >
+              {line}
+            </motion.span>
+          )}
         </span>
       ))}
     </Tag>

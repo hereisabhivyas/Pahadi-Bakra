@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown } from "lucide-react";
 import { tripsQuery, guidesQuery, peaksQuery, valleysQuery } from "@/api";
 import { copy } from "@/data/siteConfig";
@@ -23,19 +22,39 @@ import {
 const PeakMap = lazy(() => import("@/components/site/peak-map-maplibre"));
 
 function PeakMapPreview({ trips, height }: { trips: Trip[]; height: number }) {
-  const { data: peaks } = useSuspenseQuery(peaksQuery);
-  const { data: valleys } = useSuspenseQuery(valleysQuery);
-  const [mounted, setMounted] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const [failed, setFailed] = useState(false);
+  const { data: peaks } = useQuery({ ...peaksQuery, enabled: inView });
+  const { data: valleys } = useQuery({ ...valleysQuery, enabled: inView });
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || inView) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [inView]);
 
   return (
     <div
+      ref={containerRef}
       className="peakmap-stage home-map-stage"
       style={height > 0 ? { height: `${height}px` } : undefined}
     >
-      {mounted && !failed ? (
+      {inView && peaks && valleys && !failed ? (
         <Suspense fallback={<div className="peakmap-loading">Loading Himalayan map…</div>}>
           <PeakMap
             peaks={peaks}
@@ -52,7 +71,7 @@ function PeakMapPreview({ trips, height }: { trips: Trip[]; height: number }) {
         <div className="peakmap-loading">
           {failed
             ? "The interactive map needs WebGL, which this browser does not support."
-            : "Loading Himalayan map…"}
+            : "Interactive Himalayan Peak Map loads as you scroll here…"}
         </div>
       )}
     </div>
@@ -65,10 +84,13 @@ export function HomePage() {
   const [filter, setFilter] = useState("all");
   const tripCarousel = useRef<HTMLDivElement>(null);
   const [carouselHeight, setCarouselHeight] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
   const displayedTrips = trips.filter((t) =>
     filter === "trek" ? t.type === "trek" : t.featured && (filter === "all" || t.type === filter),
   );
+  useEffect(() => {
+    setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
   useEffect(() => {
     const carousel = tripCarousel.current;
     if (!carousel) return;
@@ -196,18 +218,15 @@ export function HomePage() {
             aria-roledescription="carousel"
           >
             {displayedTrips.map((trip, index) => (
-              <motion.div
+              <div
                 className="trip-carousel-item"
                 key={trip.id}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${displayedTrips.length}`}
-                initial={reduceMotion ? false : { opacity: 0, x: 28 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.35, delay: reduceMotion ? 0 : index * 0.06 }}
               >
                 <TripCard trip={trip} />
-              </motion.div>
+              </div>
             ))}
           </div>
           <PeakMapPreview trips={trips} height={carouselHeight} />
