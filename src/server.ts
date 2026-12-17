@@ -51,10 +51,12 @@ export default {
       const response = await normalizeCatastrophicSsrResponse(
         await handler.fetch(request, env, ctx),
       );
+      const cacheControl = response.headers.get("cache-control")?.trim().toLowerCase();
+      const hasDefaultNoCachePolicy = cacheControl === "public, max-age=0";
       if (
         request.method === "GET" &&
         response.status === 200 &&
-        !response.headers.has("cache-control") &&
+        (!cacheControl || hasDefaultNoCachePolicy) &&
         (response.headers.get("content-type") ?? "").includes("text/html")
       ) {
         const pathname = new URL(request.url).pathname;

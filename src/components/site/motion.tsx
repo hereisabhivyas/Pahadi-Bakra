@@ -20,7 +20,6 @@ let hasHydratedClient = false;
 export function SmoothScroll() {
   const reduce = useReducedMotion();
   useEffect(() => {
-    hasHydratedClient = true;
     if (reduce || window.matchMedia("(pointer: coarse)").matches) return;
     let frame = 0;
     let cancelled = false;
@@ -77,6 +76,9 @@ export function RouteChangeEffects() {
 export function PageTransition({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   const [animateEntry] = useState(() => hasHydratedClient);
+  useEffect(() => {
+    hasHydratedClient = true;
+  }, []);
   if (!animateEntry || reduce) {
     return <div>{children}</div>;
   }

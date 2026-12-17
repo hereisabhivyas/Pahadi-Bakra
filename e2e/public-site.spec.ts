@@ -1,9 +1,17 @@
 import { expect, test } from "@playwright/test";
 
 test("home page renders the site navigation", async ({ page }) => {
-  await page.goto("/");
+  const hydrationErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && message.text().includes("hydrated")) {
+      hydrationErrors.push(message.text());
+    }
+  });
+  const response = await page.goto("/");
   await expect(page).toHaveTitle(/Pahadi Bakra/i);
   await expect(page.getByRole("link", { name: /contact/i }).first()).toBeVisible();
+  expect(response?.headers()["cache-control"]).toContain("s-maxage=300");
+  expect(hydrationErrors).toEqual([]);
 });
 
 test("mobile navigation links can be opened", async ({ page }) => {

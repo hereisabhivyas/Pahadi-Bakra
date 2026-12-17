@@ -28,7 +28,14 @@ export function Wordmark() {
   const image = imageFor("logo");
   return (
     <Link to="/" className="wordmark" aria-label="Pahadi Bakra home">
-      <img src={image.src} width={image.width} height={image.height} alt="" />
+      <img
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes={image.sizes}
+        width={image.width}
+        height={image.height}
+        alt=""
+      />
       <div>
         <div className="wordmark-name">PAHADI BAKRA</div>
         <div className="wordmark-tagline">{siteConfig.tagline}</div>

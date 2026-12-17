@@ -1,16 +1,23 @@
 import chhattisgarh from "@/assets/chhattisgarh.webp";
 import chhattisgarhMobile from "@/assets/chhattisgarh-mobile.webp";
+import chhattisgarhMobileSmall from "@/assets/chhattisgarh-mobile-480.webp";
 import consolation from "@/assets/consolation.webp";
 import custom from "@/assets/custom.webp";
+import customSmall from "@/assets/custom-480.webp";
 import deepak from "@/assets/deepak.webp";
 import harsh from "@/assets/harsh.webp";
 import climber from "@/assets/hero.webp";
+import climberSmall from "@/assets/hero-480.webp";
 import inayat from "@/assets/inayat.webp";
 import jagatsukh from "@/assets/jagatsukh.webp";
+import jagatsukhSmall from "@/assets/jagatsukh-480.webp";
 import kangyatse from "@/assets/kangyatse.webp";
 import logo from "@/assets/logo.webp";
+import logoSmall from "@/assets/logo-120.webp";
 import mentok from "@/assets/mentok.webp";
+import mentokSmall from "@/assets/mentok-480.webp";
 import miyar from "@/assets/miyar.webp";
+import miyarSmall from "@/assets/miyar-480.webp";
 import norbu from "@/assets/norbu.webp";
 import rahul from "@/assets/rahul.webp";
 import ravi from "@/assets/ravi.webp";
@@ -135,7 +142,7 @@ export const images = {
   },
   hero: {
     src: chhattisgarh,
-    srcSet: `${chhattisgarhMobile} 800w, ${chhattisgarh} 1600w`,
+    srcSet: `${chhattisgarhMobileSmall} 480w, ${chhattisgarhMobile} 800w, ${chhattisgarh} 1600w`,
     sizes: "100vw",
     alt: "Snow-covered Himalayan summit rising above a shadowed valley under a deep blue sky",
     width: 1600,
@@ -143,16 +150,22 @@ export const images = {
   },
   climbs: {
     src: climber,
+    srcSet: `${climberSmall} 480w, ${climber} 800w`,
+    sizes: "(max-width: 700px) 85vw, 35vw",
     alt: "An alpinist standing on a rocky, snow-dusted Himalayan ridge against the sun",
     ...square,
   },
   treks: {
     src: miyar,
+    srcSet: `${miyarSmall} 480w, ${miyar} 800w`,
+    sizes: "(max-width: 700px) 85vw, 35vw",
     alt: "Alpine meadows and granite peaks of the Miyar Valley in Lahaul",
     ...square,
   },
   custom: {
     src: custom,
+    srcSet: `${customSmall} 480w, ${custom} 800w`,
+    sizes: "(max-width: 700px) 100vw, 50vw",
     alt: "A glacial lake beneath sharp rock peaks in the Indian Himalaya",
     ...square,
   },
@@ -163,7 +176,7 @@ export const images = {
   },
   field: {
     src: chhattisgarh,
-    srcSet: `${chhattisgarhMobile} 800w, ${chhattisgarh} 1600w`,
+    srcSet: `${chhattisgarhMobileSmall} 480w, ${chhattisgarhMobile} 800w, ${chhattisgarh} 1600w`,
     sizes: "(max-width: 800px) 100vw, 50vw",
     alt: "High Himalayan terrain explored by the Pahadi Bakra field team",
     width: 1600,
@@ -171,6 +184,8 @@ export const images = {
   },
   jagatsukh: {
     src: jagatsukh,
+    srcSet: `${jagatsukhSmall} 480w, ${jagatsukh} 800w`,
+    sizes: "(max-width: 700px) 85vw, 35vw",
     alt: "Climbers on the glaciated slopes of Jagatsukh above the Duhangan basin",
     ...square,
   },
@@ -185,8 +200,20 @@ export const images = {
     alt: "Kang Yatse II and Dzo Jongo East in the Markha region of Ladakh",
     ...square,
   },
-  mentok: { src: mentok, alt: "The Mentok Kangri ridge above Tso Moriri in Ladakh", ...square },
-  miyar: { src: miyar, alt: "Tawa glacier and the inner Miyar Valley in Lahaul", ...square },
+  mentok: {
+    src: mentok,
+    srcSet: `${mentokSmall} 480w, ${mentok} 800w`,
+    sizes: "(max-width: 700px) 85vw, 35vw",
+    alt: "The Mentok Kangri ridge above Tso Moriri in Ladakh",
+    ...square,
+  },
+  miyar: {
+    src: miyar,
+    srcSet: `${miyarSmall} 480w, ${miyar} 800w`,
+    sizes: "(max-width: 700px) 85vw, 35vw",
+    alt: "Tawa glacier and the inner Miyar Valley in Lahaul",
+    ...square,
+  },
   rumtse: {
     src: rumtse,
     alt: "High-altitude Changthang plateau on the Rumtse to Tso Moriri traverse",
@@ -203,7 +230,14 @@ export const images = {
   inayat: { src: inayat, alt: "Inayat, rock and alpine guide from Kashmir", ...portrait },
   ravi: { src: ravi, alt: "Ravi Singh, rock guide at the Deshdekha Climbing Sector", ...portrait },
   deepak: { src: deepak, alt: "Deepak Thakur, logistics manager", ...portrait },
-  logo: { src: logo, alt: "Pahadi Bakra emblem", width: 200, height: 200 },
+  logo: {
+    src: logo,
+    srcSet: `${logoSmall} 120w, ${logo} 200w`,
+    sizes: "68px",
+    alt: "Pahadi Bakra emblem",
+    width: 200,
+    height: 200,
+  },
 } satisfies Record<string, ImageAsset>;
 
 export type ImageKey = keyof typeof images;
