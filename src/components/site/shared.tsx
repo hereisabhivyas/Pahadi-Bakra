@@ -140,7 +140,11 @@ export function TripCard({ trip }: { trip: Trip }) {
         <span className="trip-region">{trip.region}</span>
       </div>
       <div className="trip-type">
-        {trip.type === "climb" ? "Climbing expedition" : "Wilderness trek"}
+        {trip.type === "climb"
+          ? "Climbing expedition"
+          : trip.type === "ski"
+            ? "Ski tour"
+            : "Wilderness trek"}
       </div>
       <h3>{trip.name}</h3>
       <p className="trip-description">{trip.description}</p>
@@ -157,6 +161,12 @@ export function TripCard({ trip }: { trip: Trip }) {
       <DifficultyMeter technical={trip.technical} physical={trip.physical} />
     </>
   );
+  if (trip.type === "ski")
+    return (
+      <Link to="/ski/$slug" params={{ slug: trip.slug }} className="trip-card">
+        {content}
+      </Link>
+    );
   return trip.type === "climb" ? (
     <Link to="/climbs/$slug" params={{ slug: trip.slug }} className="trip-card">
       {content}

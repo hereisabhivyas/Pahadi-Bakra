@@ -1,5 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle, Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  MessageCircle,
+  Check,
+  BookOpen,
+  CircleHelp,
+  ShieldCheck,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Hero, DifficultyMeter, Accordion, CTA, PageTransition } from "@/components/site/shared";
@@ -235,6 +242,36 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
               </Button>
               <h3 className="mt-10 mb-4">Why {trip.type === "climb" ? "climb" : "trek"} with us</h3>
               <p>{copy.trip.why}</p>
+            </section>
+            <section className="detail-section before-you-go" id="before-you-go">
+              <h2>Before you go</h2>
+              <p>Everything people ask before booking, in one place.</p>
+              <div className="byg-grid">
+                <Link to="/preparation-guide" className="byg-card">
+                  <BookOpen aria-hidden="true" />
+                  <strong>Preparation guide</strong>
+                  <span>Fitness, altitude, gear, insurance and documents.</span>
+                  <em>
+                    Read the guide <ArrowUpRight />
+                  </em>
+                </Link>
+                <Link to="/faq" className="byg-card">
+                  <CircleHelp aria-hidden="true" />
+                  <strong>Frequently asked questions</strong>
+                  <span>Booking, fitness, weather changes and safety.</span>
+                  <em>
+                    See the answers <ArrowUpRight />
+                  </em>
+                </Link>
+                <Link to="/payment-policy" className="byg-card">
+                  <ShieldCheck aria-hidden="true" />
+                  <strong>Payment and cancellation</strong>
+                  <span>Charges by date, and why we advise cancellation insurance.</span>
+                  <em>
+                    Read the policy <ArrowUpRight />
+                  </em>
+                </Link>
+              </div>
             </section>
           </div>
           <PriceCard trip={trip} />

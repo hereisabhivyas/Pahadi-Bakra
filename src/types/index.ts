@@ -62,6 +62,19 @@ export interface RegionTripRow {
   slug?: string;
   note?: string;
 }
+export type MapPointKind = "town" | "roadhead" | "peak" | "pass" | "lake" | "monastery" | "glacier";
+export interface RegionMapPoint {
+  name: string;
+  kind: MapPointKind;
+  lat: number;
+  lng: number;
+}
+export interface RegionMonths {
+  /** Month numbers 1 to 12. */
+  good: number[];
+  possible: number[];
+  ski: number[];
+}
 export interface Region extends Document {
   name: string;
   shortName: string;
@@ -71,6 +84,9 @@ export interface Region extends Document {
   lng: number;
   cardFacts: string[];
   cardSeason: string;
+  months: RegionMonths;
+  /** Approximate positions. TODO: replace with surveyed points from the guides GPS tracks. */
+  mapPoints: RegionMapPoint[];
   roadhead: string;
   nearestTown: string;
   altitudeRange: string;

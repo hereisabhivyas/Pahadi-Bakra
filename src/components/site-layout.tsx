@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig, copy } from "@/data/siteConfig";
+import { regions } from "@/data/regions";
 import { imageFor } from "@/data/images";
 import * as Dialog from "@radix-ui/react-dialog";
 import { SmoothScroll, ScrollProgress, RouteChangeEffects } from "@/components/site/motion";
@@ -124,7 +125,6 @@ function Navbar() {
   const [menu, setMenu] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const previousPath = useRef(path);
-  const keepVisibleOnDetail = path.startsWith("/treks/") || path.startsWith("/climbs/");
   useEffect(() => {
     let previous = window.scrollY;
     let last = performance.now();
@@ -133,7 +133,7 @@ function Navbar() {
       const now = performance.now();
       const delta = previous - y;
       setScrolled(y > 60);
-      if (y <= 60 || keepVisibleOnDetail) setHidden(false);
+      if (y <= 60) setHidden(false);
       else if (delta < 0) setHidden(true);
       else if (shouldRevealNavigation(delta, now - last)) setHidden(false);
       previous = y;
@@ -141,7 +141,7 @@ function Navbar() {
     };
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [keepVisibleOnDetail]);
+  }, []);
   useEffect(() => {
     if (previousPath.current === path) return;
     previousPath.current = path;
@@ -166,20 +166,24 @@ function Navbar() {
         <div className="nav-main site-width">
           <Wordmark />
           <nav className="desktop-nav" aria-label="Main navigation">
+            <Dropdown title="Regions">
+              {regions.map((r) => (
+                <Link key={r.id} to="/regions/$slug" params={{ slug: r.slug }}>
+                  {r.shortName}
+                </Link>
+              ))}
+              <Link to="/regions" className="nav-menu-all">
+                All regions
+              </Link>
+            </Dropdown>
             <Link to="/climbs">Climbs</Link>
             <Link to="/treks">Treks</Link>
             <Link to="/ski">Ski</Link>
-            <Link to="/regions">Regions</Link>
-            <Dropdown title="Plan Your Trip">
-              <Link to="/preparation-guide">Preparation Guide</Link>
-              <Link to="/faq">Frequently Asked Questions</Link>
-            </Dropdown>
-            <Dropdown title="Field Work">
-              <FieldLinks />
-            </Dropdown>
-            <Dropdown title="Who We Are">
+            <Link to="/custom-journeys">Custom Journeys</Link>
+            <Dropdown title="About">
               <Link to="/about">Our Team</Link>
               <Link to="/our-approach">Our Approach</Link>
+              <Link to="/field-work/projects">Field Work</Link>
               <Link to="/blog">Blog</Link>
             </Dropdown>
             <Button asChild className="nav-cta">
@@ -216,19 +220,29 @@ function Navbar() {
               </Dialog.Close>
             </div>
             <nav aria-label="Mobile navigation">
+              <Link to="/regions">Regions</Link>
+              {regions.map((r) => (
+                <Link key={r.id} className="sub-link" to="/regions/$slug" params={{ slug: r.slug }}>
+                  {r.shortName}
+                </Link>
+              ))}
               <Link to="/climbs">Climbs</Link>
               <Link to="/treks">Treks</Link>
               <Link to="/ski">Ski</Link>
-              <Link to="/regions">Regions</Link>
-              <Link to="/preparation-guide">Preparation Guide</Link>
-              <Link to="/faq">Frequently Asked Questions</Link>
-              <Link className="mobile-field-work-link" to="/field-work/projects">
+              <Link to="/custom-journeys">Custom Journeys</Link>
+              <Link to="/about">About</Link>
+              <Link className="sub-link" to="/about">
+                Our Team
+              </Link>
+              <Link className="sub-link" to="/our-approach">
+                Our Approach
+              </Link>
+              <Link className="sub-link" to="/field-work/projects">
                 Field Work
               </Link>
-              <FieldLinks mobile />
-              <Link to="/about">Our Team</Link>
-              <Link to="/our-approach">Our Approach</Link>
-              <Link to="/blog">Blog</Link>
+              <Link className="sub-link" to="/blog">
+                Blog
+              </Link>
               <Button asChild className="mt-5">
                 <Link to="/contact">
                   Plan Your Trip <ArrowRight />
@@ -256,10 +270,16 @@ function Footer() {
           <div>
             <h3>Explore</h3>
             <nav className="footer-links" aria-label="Explore">
+              <Link to="/regions">Regions</Link>
               <Link to="/climbs">Climbs</Link>
               <Link to="/treks">Treks</Link>
               <Link to="/ski">Ski</Link>
-              <Link to="/regions">Regions</Link>
+              <Link to="/custom-journeys">Custom Journeys</Link>
+            </nav>
+          </div>
+          <div>
+            <h3>Before you go</h3>
+            <nav className="footer-links" aria-label="Before you go">
               <Link to="/preparation-guide">Preparation Guide</Link>
               <Link to="/faq">Frequently Asked Questions</Link>
               <Link to="/our-approach">Our Approach</Link>

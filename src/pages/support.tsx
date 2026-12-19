@@ -1,12 +1,23 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Search } from "lucide-react";
+import {
+  ArrowUpRight,
+  Backpack,
+  Footprints,
+  Leaf,
+  Route,
+  Search,
+  ShieldCheck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
   CTA,
   Hero,
   PageTransition,
+  Photo,
   Reveal,
   SectionHeading,
 } from "@/components/site/shared";
@@ -141,7 +152,24 @@ export function FaqPage() {
   );
 }
 
+const approachVisual: Record<string, { image: string; icon: LucideIcon }> = {
+  Planning: { image: "custom", icon: Route },
+  "Guides and team": { image: "toti", icon: Users },
+  "Safety in the mountains": { image: "snow", icon: ShieldCheck },
+  Equipment: { image: "customComfort", icon: Backpack },
+  "Small groups": { image: "customSupport", icon: Footprints },
+  "Local communities and the environment": { image: "field", icon: Leaf },
+};
+const bigNumbers = [
+  { n: "2018", t: "The year we started" },
+  { n: "6", t: "Regions we work in" },
+  { n: "4 to 8", t: "Guests on a trek" },
+  { n: "3 to 5", t: "Guests on a serious climb" },
+];
+
 export function ApproachPage() {
+  const rows = approach.blocks.slice(0, 3);
+  const cards = approach.blocks.slice(3);
   return (
     <PageTransition>
       <Hero
@@ -151,21 +179,63 @@ export function ApproachPage() {
         eyebrow="Our approach"
         breadcrumb="Our approach"
       />
-      <section className="section site-width">
-        <Reveal className="approach-grid">
-          {approach.blocks.map((b, i) => (
-            <article key={b.title}>
-              <div className="eyebrow text-primary">0{i + 1}</div>
-              <h2>{b.title}</h2>
-              <p>{b.text}</p>
-            </article>
-          ))}
+      <section className="section site-width ap-statement">
+        <Reveal>
+          <div className="eyebrow text-primary">How we work</div>
+          <p>
+            We do not try to be the biggest operator. We try to be precise, reliable and honest,
+            with experienced leaders, structured planning and disciplined execution.
+          </p>
         </Reveal>
-        <ul className="approach-numbers">
-          {approach.numbers.map((n) => (
-            <li key={n}>{n}</li>
+      </section>
+      <section className="section site-width pt-0 ap-rows">
+        {rows.map((b, i) => {
+          const v = approachVisual[b.title];
+          return (
+            <Reveal key={b.title} className={`ap-row ${i % 2 ? "is-flipped" : ""}`}>
+              <div className="ap-row-image">
+                <Photo image={v?.image ?? "field"} />
+                <span className="ap-row-num">0{i + 1}</span>
+              </div>
+              <div className="ap-row-text">
+                {v && <v.icon aria-hidden="true" />}
+                <h2>{b.title}</h2>
+                <p>{b.text}</p>
+              </div>
+            </Reveal>
+          );
+        })}
+      </section>
+      <section className="section ap-cards-section">
+        <div className="site-width">
+          <SectionHeading eyebrow="And also" title="Three more things we hold to." />
+          <Reveal className="ap-cards">
+            {cards.map((b, i) => {
+              const v = approachVisual[b.title];
+              return (
+                <article key={b.title}>
+                  <div className="ap-card-image">
+                    <Photo image={v?.image ?? "field"} />
+                  </div>
+                  <span className="ap-card-num">0{i + 4}</span>
+                  {v && <v.icon aria-hidden="true" />}
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </article>
+              );
+            })}
+          </Reveal>
+        </div>
+      </section>
+      <section className="ap-numbers">
+        <div className="site-width">
+          {bigNumbers.map((x) => (
+            <div key={x.t}>
+              <strong>{x.n}</strong>
+              <span>{x.t}</span>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
       <CTA title={approach.ctaTitle} text={approach.ctaText} button="Contact us" />
     </PageTransition>
