@@ -85,6 +85,12 @@ describe("API client", () => {
     const api = await client(() => json({ slug: "our-approach", sections: [{ type: "script" }] }));
     expect((await api.getPage("our-approach"))?.sections.length).toBeGreaterThan(3);
   });
+  it("uses bundled settings when the API response is missing social links", async () => {
+    const api = await client(() => json({ id: "pahadi-bakra", tagline: "Incomplete settings" }));
+    const settings = await api.getSettings();
+    expect(settings.social).toHaveLength(4);
+    expect(settings.tagline).toBe("The House of Explorers");
+  });
   it("sends enquiries to POST /api/enquiries", async () => {
     let call: { url: string; method?: string } | undefined;
     const api = await client((u, init) => {

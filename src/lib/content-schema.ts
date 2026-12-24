@@ -145,3 +145,19 @@ export const pageSchema = z.object({
 export const faqGroupsSchema = z.array(
   z.object({ title: short, items: z.array(z.object({ q: short, a: text })).max(50) }),
 );
+
+export const siteConfigSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  published: z.boolean(),
+  name: short,
+  tagline: short,
+  email: z.string().email(),
+  phone: short,
+  whatsapp: short,
+  address: text,
+  hours: z.array(short),
+  social: z.array(z.object({ name: short, url: z.string().max(2048) })),
+});

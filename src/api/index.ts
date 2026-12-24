@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { documentDefaults } from "@/data/siteConfig";
 import { submitEnquiryByEmail } from "./submit-enquiry";
 import { ApiError, apiUrl, request, withFallback } from "./http";
-import { faqGroupsSchema, pageSchema } from "@/lib/content-schema";
+import { faqGroupsSchema, pageSchema, siteConfigSchema } from "@/lib/content-schema";
 import type {
   Enquiry,
   Trip,
@@ -122,7 +122,11 @@ export const getValleys = (): Promise<Valley[]> =>
   );
 
 export const getSettings = (): Promise<SiteConfig> =>
-  withFallback("settings", async () => (await import("@/data/siteConfig")).siteConfig);
+  withFallback(
+    "settings",
+    async () => (await import("@/data/siteConfig")).siteConfig,
+    (data) => siteConfigSchema.parse(data),
+  );
 
 export const getFaqs = (): Promise<FaqGroup[]> =>
   withFallback(
