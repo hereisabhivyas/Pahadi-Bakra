@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageQuery } from "@/api";
 import { CustomPage } from "@/pages/custom";
 import { pageHead } from "@/lib/seo";
-import { SafeError } from "@/components/site/shared";
+import { SafeError, LoadingSkeleton } from "@/components/site/shared";
 export const Route = createFileRoute("/custom-journeys")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery("custom-journeys")),
   head: () =>
     pageHead(
       "Custom Expeditions & Journeys",
@@ -12,4 +14,5 @@ export const Route = createFileRoute("/custom-journeys")({
     ),
   component: CustomPage,
   errorComponent: SafeError,
+  pendingComponent: LoadingSkeleton,
 });

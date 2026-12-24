@@ -11,7 +11,12 @@ export default defineConfig({
   build: {
     sourcemap: true,
   },
-  plugins: [tanstackStart({ server: { entry: "server" } }), react(), tailwindcss(), nitro()],
+  plugins: [
+    tanstackStart({ server: { entry: "server" } }),
+    react(),
+    tailwindcss(),
+    nitro({ preset: "vercel" }),
+  ],
   resolve: {
     tsconfigPaths: true,
   },

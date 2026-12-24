@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageQuery } from "@/api";
 import { InitiativePage } from "@/pages/field-work";
 import { pageHead } from "@/lib/seo";
-import { SafeError } from "@/components/site/shared";
+import { SafeError, LoadingSkeleton } from "@/components/site/shared";
 export const Route = createFileRoute("/field-work/chhattisgarh-climbing-initiative")({
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(pageQuery("chhattisgarh-climbing-initiative")),
   head: () =>
     pageHead(
       "Chhattisgarh Climbing Initiative",
@@ -12,4 +15,5 @@ export const Route = createFileRoute("/field-work/chhattisgarh-climbing-initiati
     ),
   component: InitiativePage,
   errorComponent: SafeError,
+  pendingComponent: LoadingSkeleton,
 });

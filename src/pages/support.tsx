@@ -25,27 +25,97 @@ import {
 } from "@/data/support";
 
 export function PreparationPage() {
+  const { data: doc } = useSuspenseQuery(pageQuery("preparation-guide"));
+  const hero = doc?.sections.find((s) => s.visible && s.type === "hero");
+  const introSec = doc?.sections.find((s) => s.visible && s.id === "prep-intro");
+  const fitnessCard = doc?.sections.find((s) => s.visible && s.id === "prep-fitness");
+  const packingCard = doc?.sections.find((s) => s.visible && s.id === "prep-packing");
+  const proseSections =
+    doc?.sections.filter(
+      (s) => s.visible && s.type === "richText" && s.id !== "prep-intro",
+    ) ?? [];
+
+  const title = hero?.type === "hero" ? hero.data.title : "Preparation guide";
+  const description =
+    hero?.type === "hero" && hero.data.subtitle
+      ? hero.data.subtitle
+      : "Fitness, altitude, gear, insurance and documents: what to do before your trip.";
+  const image = (hero?.type === "hero" && hero.data.image) || "treks";
+  const eyebrow = (hero?.type === "hero" && hero.data.eyebrow) || "Plan your trip";
+  const introText =
+    introSec?.type === "richText" && introSec.data.body[0] ? introSec.data.body[0] : prepIntro;
+
+  const fitnessRows =
+    fitnessCard?.type === "cards" && fitnessCard.data.items.length > 0
+      ? fitnessCard.data.items.map((item) => {
+          const [means = "", train = ""] = item.text.split(" || ");
+          return { level: item.title, means, train };
+        })
+      : prepFitness;
+
+  const packingRows =
+    packingCard?.type === "cards" && packingCard.data.items.length > 0
+      ? packingCard.data.items.map((item) => ({ group: item.title, items: item.text }))
+      : prepPacking;
+
+  const sectionsList: { id: string; title: string; body?: string }[] =
+    doc && proseSections.length > 0
+      ? [
+          {
+            id: "fitness",
+            title:
+              fitnessCard?.type === "cards" && fitnessCard.data.heading
+                ? fitnessCard.data.heading
+                : "1. Fitness",
+            body: "Match your training to the trip's Fitness Level.",
+          },
+          ...proseSections
+            .filter((s) => s.type === "richText")
+            .slice(0, 2)
+            .map((s) => ({
+              id: s.type === "richText" ? (s.data.eyebrow ?? s.id) : s.id,
+              title: s.type === "richText" ? (s.data.heading ?? "") : "",
+              body: s.type === "richText" ? s.data.body.join(" ") : undefined,
+            })),
+          {
+            id: "packing",
+            title:
+              packingCard?.type === "cards" && packingCard.data.heading
+                ? packingCard.data.heading
+                : "4. Packing list (all trips)",
+          },
+          ...proseSections
+            .filter((s) => s.type === "richText")
+            .slice(2)
+            .map((s) => ({
+              id: s.type === "richText" ? (s.data.eyebrow ?? s.id) : s.id,
+              title: s.type === "richText" ? (s.data.heading ?? "") : "",
+              body: s.type === "richText" ? s.data.body.join(" ") : undefined,
+            })),
+        ]
+      : prepSections;
+
   return (
     <PageTransition>
       <Hero
-        title="Preparation guide"
-        description="Fitness, altitude, gear, insurance and documents: what to do before your trip."
-        image="treks"
-        eyebrow="Plan your trip"
+        title={title}
+        description={description}
+        image={image}
+        eyebrow={eyebrow}
         breadcrumb="Preparation guide"
       />
       <section className="section site-width">
-        <p className="region-intro">{prepIntro}</p>
+        <p className="region-intro">{introText}</p>
         <div className="prep-layout">
           <nav className="prep-nav" aria-label="On this page">
-            {prepSections.map((s) => (
+            {sectionsList.map((s) => (
               <a key={s.id} href={`#${s.id}`}>
                 {s.title}
               </a>
             ))}
           </nav>
           <div>
-            {prepSections.map((s) => (
+            {sectionsList.map((s) => (
               <section key={s.id} id={s.id} className="detail-section prep-section">
                 <h2>{s.title}</h2>
                 {s.body && <p>{s.body}</p>}
@@ -60,7 +130,7 @@ export function PreparationPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {prepFitness.map((f) => (
+                        {fitnessRows.map((f) => (
                           <tr key={f.level}>
                             <th scope="row">{f.level}</th>
                             <td>{f.means}</td>
@@ -75,7 +145,7 @@ export function PreparationPage() {
                   <div className="table-scroll">
                     <table className="data-table">
                       <tbody>
-                        {prepPacking.map((p) => (
+                        {packingRows.map((p) => (
                           <tr key={p.group}>
                             <th scope="row">{p.group}</th>
                             <td>{p.items}</td>
@@ -205,11 +275,31 @@ export function SkiHubPage({
     level: string;
   }[];
 }) {
+  const { data: doc } = useSuspenseQuery(pageQuery("ski"));
+  const hubSec = doc?.sections.find((s) => s.visible && s.id === "ski-hub");
+  const detailsCard = doc?.sections.find((s) => s.visible && s.id === "ski-details");
+  const cta = doc?.sections.find((s) => s.visible && s.type === "cta");
+
+  const heroTitle =
+    hubSec?.type === "richText" && hubSec.data.heading ? hubSec.data.heading : skiCopy.heroTitle;
+  const heroSub =
+    hubSec?.type === "richText" && hubSec.data.body[0] ? hubSec.data.body[0] : skiCopy.heroSub;
+  const intro =
+    hubSec?.type === "richText" && hubSec.data.body[1] ? hubSec.data.body[1] : skiCopy.intro;
+  const detailItems =
+    detailsCard?.type === "cards" && detailsCard.data.items.length >= 2
+      ? detailsCard.data.items
+      : [
+          { title: skiCopy.forWhoTitle, text: skiCopy.forWho },
+          { title: skiCopy.safetyTitle, text: skiCopy.safety },
+        ];
+  const ctaTitle = cta?.type === "cta" ? cta.data.title : "Want a custom ski trip?";
+
   return (
     <PageTransition>
       <Hero
-        title={skiCopy.heroTitle}
-        description={skiCopy.heroSub}
+        title={heroTitle}
+        description={heroSub}
         image="snow"
         eyebrow="Ski touring and ski mountaineering"
       >
@@ -223,7 +313,7 @@ export function SkiHubPage({
         <SectionHeading
           eyebrow="Ski tours"
           title="Backcountry skiing, done properly."
-          description={skiCopy.intro}
+          description={intro}
         />
       </section>
       <section className="section site-width pt-0" id="ski-trips">
@@ -257,15 +347,15 @@ export function SkiHubPage({
       </section>
       <section className="section site-width pt-0 two-columns">
         <div>
-          <h2>{skiCopy.forWhoTitle}</h2>
-          <p>{skiCopy.forWho}</p>
+          <h2>{detailItems[0]?.title}</h2>
+          <p>{detailItems[0]?.text}</p>
         </div>
         <div>
-          <h2>{skiCopy.safetyTitle}</h2>
-          <p>{skiCopy.safety}</p>
+          <h2>{detailItems[1]?.title}</h2>
+          <p>{detailItems[1]?.text}</p>
         </div>
       </section>
-      <CTA title="Want a custom ski trip?" button="Customize the tour" />
+      <CTA title={ctaTitle} button="Customize the tour" />
     </PageTransition>
   );
 }

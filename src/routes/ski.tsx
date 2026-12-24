@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { regionsQuery } from "@/api";
+import { pageQuery, regionsQuery } from "@/api";
 import { SkiHubPage } from "@/pages/support";
 import { skiCopy } from "@/data/support";
 import { SafeError, LoadingSkeleton } from "@/components/site/shared";
@@ -14,7 +14,11 @@ const level: Record<string, string> = {
 };
 
 export const Route = createFileRoute("/ski")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(regionsQuery),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(regionsQuery),
+      context.queryClient.ensureQueryData(pageQuery("ski")),
+    ]),
   head: () => pageHead(skiCopy.seoTitle, skiCopy.seoDescription, "/ski", "snow"),
   component: Page,
   errorComponent: SafeError,

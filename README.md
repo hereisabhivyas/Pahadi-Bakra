@@ -339,14 +339,43 @@ production server entry and SSR error handling are in
 [`src/server.ts`](./src/server.ts). Deployment headers are defined in
 [`vercel.json`](./vercel.json).
 
-Before deploying:
+### Deploy the public website to Vercel
 
-1. Configure the production `VITE_*` values in the hosting provider.
-2. If using an API, verify CORS, HTTPS, response shapes and enquiry delivery.
-3. Update the canonical domain and sitemap host if the domain changes.
-4. Test `/`, catalogue filters, a detail page, contact fallback/API/SMTP delivery,
-   legal pages and the legacy collaboration redirect.
-5. Confirm security headers remain active in the deployed environment.
+1. Deploy the API to Render first and verify `https://api.pahadibakra.com/api/health`.
+   The API's Render setup and persistent-storage requirements are documented in
+   the API repository.
+2. In Vercel, import this website repository. Use the detected TanStack Start
+   framework settings; the install command is `npm ci` and the build command is
+   `npm run build`. Leave the output directory at its detected/default value.
+3. Add these Vercel environment variables for **Production**:
+
+   ```env
+   VITE_API_URL=https://api.pahadibakra.com
+   VITE_SITE_URL=https://www.pahadibakra.com
+   VITE_TURNSTILE_ENABLED=false
+   VITE_ANALYTICS_ENABLED=false
+   ```
+
+   `VITE_*` values are public build-time configuration, never secrets. Add or
+   change them in Vercel and redeploy so the production bundle picks them up.
+4. Add `www.pahadibakra.com` (and optionally the apex domain) to the Vercel
+   project, then configure the DNS records shown by Vercel.
+5. Keep `https://api.pahadibakra.com` in the `connect-src` policy in
+   [`vercel.json`](./vercel.json). If you use a different API hostname, allow
+   that exact HTTPS origin there as well as in the API's `ALLOWED_ORIGINS`.
+6. Test the production home page, a trip detail page, contact form submission,
+   legal pages and the legacy collaboration redirect. Confirm the enquiry is
+   visible in the API/admin inbox; this API does not send enquiry emails yet.
+
+For a temporary `*.onrender.com` API URL, add that exact origin to
+`connect-src` in `vercel.json` and redeploy. Do not use a broad wildcard for
+Render domains.
+
+If you also deploy the separate admin portal, use a second Vercel project and
+set `VITE_API_URL=https://api.pahadibakra.com` and
+`VITE_SITE_URL=https://www.pahadibakra.com`. Add its production domain to the
+API's exact `ALLOWED_ORIGINS` list. Keep the admin portal private to
+authenticated staff; it is not the public site's `/admin` placeholder.
 
 ## Handover checklist
 
