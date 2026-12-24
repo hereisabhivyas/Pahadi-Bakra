@@ -1,9 +1,13 @@
+import { useWhatsappUrl } from "@/hooks/use-settings";
 import { MessageCircle, ArrowUpRight } from "lucide-react";
-import { siteConfig, copy } from "@/data/siteConfig";
+import { copy } from "@/data/siteConfig";
+import { useSettings } from "@/hooks/use-settings";
 import { Hero, PageTransition } from "@/components/site/shared";
-import { SocialLinks, whatsappUrl } from "@/components/site-layout";
+import { SocialLinks } from "@/components/site-layout";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 export function ContactPage({ trip, message }: { trip?: string; message?: string }) {
+  const siteConfig = useSettings();
+  const wa = useWhatsappUrl();
   return (
     <PageTransition>
       <Hero
@@ -19,7 +23,7 @@ export function ContactPage({ trip, message }: { trip?: string; message?: string
           <h3>WhatsApp</h3>
           <a
             className="flex items-center gap-2"
-            href={whatsappUrl()}
+            href={wa()}
             target="_blank"
             rel="noopener noreferrer"
           >

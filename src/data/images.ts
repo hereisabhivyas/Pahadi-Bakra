@@ -242,6 +242,20 @@ export const images = {
 
 export type ImageKey = keyof typeof images;
 
+import type { ImageInput } from "@/types";
+
+/** Resolves either a bundled image key or an uploaded media object to something an <img> can use. */
+export function assetFor(input: ImageInput): ImageAsset {
+  if (typeof input === "string") return imageFor(input);
+  return {
+    src: input.url,
+    alt: input.alt,
+    width: input.width ?? 1600,
+    height: input.height ?? 1000,
+    sizes: "100vw",
+  } as ImageAsset;
+}
+
 export function imageFor(key: string): ImageAsset {
   const lookup: Record<string, ImageAsset> = images;
   return lookup[key] ?? images.hero;

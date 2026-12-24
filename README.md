@@ -405,3 +405,14 @@ The interactive map is embedded in the homepage expedition lineup and loaded in 
 - **Coordinates are placeholders.** Every peak has `coordsApproximate: true` until the guides supply GPS tracks.
 - **Tiles are for prototyping only** (OpenTopoMap, Esri imagery, AWS terrain). Before launch, move to a licensed provider (MapTiler, Stadia or Mapbox) in `src/components/site/peak-map-maplibre.tsx` and update the CSP in `public/_headers` and `vercel.json`.
 - **Client-only:** MapLibre GL JS is loaded lazily in the browser and requires WebGL. Raster imagery comes from OpenTopoMap or Esri, with AWS Terrarium elevation tiles for 3D terrain. The map uses no private API token.
+
+## Content API and admin integration
+
+The website reads all content through `src/api/index.ts`. With `VITE_API_URL` empty it renders from the typed files in `src/data/`; with it set, it reads the REST API described in `docs/API.md`. If the API is down the site falls back to bundled content.
+
+- `docs/API.md` and `docs/openapi.yaml`: the endpoint contract (public and admin).
+- `docs/BACKEND_GUIDE.md`: how to build and deploy the Express + MongoDB server.
+- `docs/ADMIN_GUIDE.md`: how to build the admin website.
+- `npm run content:export` writes the current content as JSON to `mock-api/db/` (use it to seed MongoDB).
+- `npm run mock-api` serves that JSON at `http://localhost:4000/api/...` so you can test the website against an API before the real server exists. Run the website with `VITE_API_URL=http://localhost:4000 npm run dev`.
+- Pages built from sections: `src/data/pages.ts`, `src/components/sections/`, route `/p/<slug>`.

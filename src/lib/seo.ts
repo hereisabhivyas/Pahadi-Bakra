@@ -1,4 +1,5 @@
-import { imageFor } from "@/data/images";
+import { assetFor } from "@/data/images";
+import type { ImageInput } from "@/types";
 import { siteConfig } from "@/data/siteConfig";
 
 const DEFAULT_SITE_URL = "https://pahadibakra.com";
@@ -20,12 +21,12 @@ export function pageHead(
   title: string,
   description: string,
   path: string,
-  imageKey?: string,
+  imageKey?: ImageInput,
   noindex = false,
 ) {
   const fullTitle = `${title} | Pahadi Bakra Adventure`;
   const canonical = absoluteUrl(path);
-  const rawImage = imageKey ? imageFor(imageKey).src : undefined;
+  const rawImage = imageKey ? assetFor(imageKey).src : undefined;
   const image = rawImage && !rawImage.startsWith("data:") ? absoluteUrl(rawImage) : undefined;
   return {
     meta: [

@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import { settingsQuery } from "@/api";
 import appCss from "../styles.css?url";
 import displayFontUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url";
 import sansFontUrl from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
@@ -74,6 +75,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
   head: () => ({
     meta: [
       { charSet: "utf-8" },

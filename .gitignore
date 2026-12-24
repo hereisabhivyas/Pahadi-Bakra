@@ -21,6 +21,7 @@ playwright-report
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.env
 
 # Editor directories and files
 .vscode/*
@@ -32,3 +33,4 @@ playwright-report
 *.njsproj
 *.sln
 *.sw?
+mock-api/enquiries.json

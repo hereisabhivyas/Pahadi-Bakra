@@ -1,3 +1,4 @@
+import { useWhatsappUrl } from "@/hooks/use-settings";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -10,7 +11,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Hero, DifficultyMeter, Accordion, CTA, PageTransition } from "@/components/site/shared";
-import { whatsappUrl } from "@/components/site-layout";
+import {} from "@/components/site-layout";
 import { copy, cancellationRules } from "@/data/siteConfig";
 import type { Trip } from "@/types";
 const tabs = [
@@ -21,6 +22,7 @@ const tabs = [
   { id: "private-tour", label: "Private Tour" },
 ];
 export function PriceCard({ trip }: { trip: Trip }) {
+  const wa = useWhatsappUrl();
   return (
     <aside className="price-card">
       <div className="eyebrow text-primary">Your mountain journey</div>
@@ -43,7 +45,7 @@ export function PriceCard({ trip }: { trip: Trip }) {
       </Button>
       <Button asChild variant="outline">
         <a
-          href={whatsappUrl(`Hello Pahadi Bakra! I would like to enquire about ${trip.name}.`)}
+          href={wa(`Hello Pahadi Bakra! I would like to enquire about ${trip.name}.`)}
           target="_blank"
           rel="noopener noreferrer"
         >

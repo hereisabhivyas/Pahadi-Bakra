@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Pahadi Bakra API
+  version: 1.0.0
+  description: Public content endpoints used by the website, plus the enquiry form. Admin endpoints are listed in docs/API.md.
+servers:
+  - url: https://api.pahadibakra.com
+paths:
+  /api/health:
+    get: { summary: Health check, responses: { "200": { description: OK } } }
+  /api/settings:
+    get: { summary: Site settings, responses: { "200": { description: SiteConfig } } }
+  /api/trips:
+    get:
+      summary: List published trips
+      parameters:
+        - { in: query, name: type, schema: { type: string, enum: [climb, trek, ski] } }
+        - { in: query, name: region, schema: { type: string } }
+      responses: { "200": { description: "Trip[]" } }
+  /api/trips/{slug}:
+    get:
+      summary: One trip
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses: { "200": { description: Trip }, "404": { description: Not found } }
+  /api/regions: { get: { summary: Regions, responses: { "200": { description: "Region[]" } } } }
+  /api/guides: { get: { summary: Guides, responses: { "200": { description: "Guide[]" } } } }
+  /api/projects: { get: { summary: Projects, responses: { "200": { description: "Project[]" } } } }
+  /api/government-projects:
+    {
+      get:
+        {
+          summary: Government projects,
+          responses: { "200": { description: "GovernmentProject[]" } },
+        },
+    }
+  /api/blog: { get: { summary: Blog posts, responses: { "200": { description: "BlogPost[]" } } } }
+  /api/blog/{slug}:
+    get:
+      summary: One post
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses: { "200": { description: BlogPost }, "404": { description: Not found } }
+  /api/peaks: { get: { summary: Peaks, responses: { "200": { description: "Peak[]" } } } }
+  /api/valleys: { get: { summary: Valleys, responses: { "200": { description: "Valley[]" } } } }
+  /api/faqs: { get: { summary: FAQ groups, responses: { "200": { description: "FaqGroup[]" } } } }
+  /api/testimonials:
+    { get: { summary: Testimonials, responses: { "200": { description: "Testimonial[]" } } } }
+  /api/pages/{slug}:
+    get:
+      summary: A page made of sections
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses: { "200": { description: PageDoc }, "404": { description: Not found } }
+  /api/enquiries:
+    post:
+      summary: Send an enquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [firstName, lastName, email, country, regarding, message, consent]
+              properties:
+                firstName: { type: string, maxLength: 80 }
+                lastName: { type: string, maxLength: 80 }
+                email: { type: string, format: email }
+                country: { type: string, maxLength: 80 }
+                regarding:
+                  {
+                    type: string,
+                    enum: [Expedition Enquiry, Project Tie-Up or Collaboration, General Enquiry],
+                  }
+                trip: { type: string }
+                preferredDates: { type: string, maxLength: 120 }
+                message: { type: string, maxLength: 5000 }
+                consent: { type: boolean, enum: [true] }
+                website: { type: string, description: "Honeypot, must be empty" }
+      responses:
+        "201": { description: Saved }
+        "422": { description: Validation failed }
+        "429": { description: Too many requests }

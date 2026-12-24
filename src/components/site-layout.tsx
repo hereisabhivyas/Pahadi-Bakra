@@ -1,3 +1,4 @@
+import { useWhatsappUrl } from "@/hooks/use-settings";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -13,19 +14,16 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { siteConfig, copy } from "@/data/siteConfig";
+import { copy } from "@/data/siteConfig";
+import { useSettings } from "@/hooks/use-settings";
 import { regions } from "@/data/regions";
 import { imageFor } from "@/data/images";
 import * as Dialog from "@radix-ui/react-dialog";
 import { SmoothScroll, ScrollProgress, RouteChangeEffects } from "@/components/site/motion";
 import { shouldRevealNavigation } from "@/lib/navigation";
 
-export function whatsappUrl(
-  message = "Hello Pahadi Bakra! I would like to plan a mountain journey.",
-): string {
-  return `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`;
-}
 export function Wordmark() {
+  const siteConfig = useSettings();
   const image = imageFor("logo");
   return (
     <Link to="/" className="wordmark" aria-label="Pahadi Bakra home">
@@ -46,6 +44,7 @@ export function Wordmark() {
 }
 const socialIcons = [Instagram, Youtube, Linkedin, Facebook];
 export function SocialLinks() {
+  const siteConfig = useSettings();
   return (
     <div className="social-links">
       {siteConfig.social.map((s, i) => {
@@ -120,6 +119,8 @@ function FieldLinks({ mobile = false }: { mobile?: boolean }) {
   );
 }
 function Navbar() {
+  const siteConfig = useSettings();
+  const wa = useWhatsappUrl();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -154,7 +155,7 @@ function Navbar() {
         <div className="contact-bar">
           <div className="site-width">
             <div className="flex items-center gap-5">
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+              <a href={wa()} target="_blank" rel="noopener noreferrer">
                 WhatsApp {siteConfig.phone}
               </a>
               <span className="text-snow/40">·</span>
@@ -256,6 +257,8 @@ function Navbar() {
   );
 }
 function Footer() {
+  const siteConfig = useSettings();
+  const wa = useWhatsappUrl();
   return (
     <footer className="footer">
       <div className="site-width">
@@ -297,7 +300,7 @@ function Footer() {
             <h3>Let’s talk mountains</h3>
             <div className="footer-links">
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+              <a href={wa()} target="_blank" rel="noopener noreferrer">
                 {siteConfig.phone} <ArrowUpRight className="inline size-3" />
               </a>
             </div>
@@ -321,6 +324,7 @@ function Footer() {
   );
 }
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const wa = useWhatsappUrl();
   return (
     <>
       <SmoothScroll />
@@ -336,7 +340,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <Footer />
       <a
         className="whatsapp-button"
-        href={whatsappUrl()}
+        href={wa()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contact Pahadi Bakra on WhatsApp"

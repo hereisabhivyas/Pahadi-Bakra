@@ -1,3 +1,4 @@
+import { useWhatsappUrl } from "@/hooks/use-settings";
 import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,7 +9,7 @@ import { enquirySchema, canSubmit } from "@/lib/enquiry";
 import { submitEnquiry } from "@/api";
 import { trips } from "@/data/trips";
 import { copy } from "@/data/siteConfig";
-import { whatsappUrl } from "@/components/site-layout";
+import {} from "@/components/site-layout";
 import type { Enquiry } from "@/types";
 const countries = [
   "India",
@@ -43,6 +44,7 @@ export function Captcha() {
   ) : null;
 }
 export function EnquiryForm({ trip = "", message = "" }: { trip?: string; message?: string }) {
+  const wa = useWhatsappUrl();
   const startedAt = useRef(Date.now());
   const lastSubmit = useRef(0);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -100,7 +102,7 @@ export function EnquiryForm({ trip = "", message = "" }: { trip?: string; messag
             <p>{copy.contact.error}</p>
             <Button asChild variant="outline" className="mt-4">
               <a
-                href={whatsappUrl(
+                href={wa(
                   `Hello Pahadi Bakra! ${trip ? `I am interested in ${trips.find((t) => t.slug === trip)?.name ?? trip}. ` : ""}${message}`,
                 )}
                 target="_blank"

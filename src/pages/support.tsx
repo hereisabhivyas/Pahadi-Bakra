@@ -1,16 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  Backpack,
-  Footprints,
-  Leaf,
-  Route,
-  Search,
-  ShieldCheck,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { faqsQuery, pageQuery } from "@/api";
+import { SectionRenderer } from "@/components/sections/section-renderer";
+import { ArrowUpRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -103,6 +96,7 @@ export function PreparationPage() {
 }
 
 export function FaqPage() {
+  const { data: faqGroups } = useSuspenseQuery(faqsQuery);
   const [query, setQuery] = useState("");
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -112,7 +106,7 @@ export function FaqPage() {
         items: g.items.filter((i) => !q || `${i.q} ${i.a}`.toLowerCase().includes(q)),
       }))
       .filter((g) => g.items.length);
-  }, [query]);
+  }, [query, faqGroups]);
   return (
     <PageTransition>
       <Hero
@@ -152,94 +146,25 @@ export function FaqPage() {
   );
 }
 
-const approachVisual: Record<string, { image: string; icon: LucideIcon }> = {
-  Planning: { image: "custom", icon: Route },
-  "Guides and team": { image: "toti", icon: Users },
-  "Safety in the mountains": { image: "snow", icon: ShieldCheck },
-  Equipment: { image: "customComfort", icon: Backpack },
-  "Small groups": { image: "customSupport", icon: Footprints },
-  "Local communities and the environment": { image: "field", icon: Leaf },
-};
-const bigNumbers = [
-  { n: "2018", t: "The year we started" },
-  { n: "6", t: "Regions we work in" },
-  { n: "4 to 8", t: "Guests on a trek" },
-  { n: "3 to 5", t: "Guests on a serious climb" },
-];
-
-export function ApproachPage() {
-  const rows = approach.blocks.slice(0, 3);
-  const cards = approach.blocks.slice(3);
+/** Renders a page built from sections, or a friendly message if the page is missing. */
+export function SectionPage({ slug }: { slug: string }) {
+  const { data: page } = useSuspenseQuery(pageQuery(slug));
   return (
     <PageTransition>
-      <Hero
-        title={approach.heroTitle}
-        description={approach.heroSub}
-        image="field"
-        eyebrow="Our approach"
-        breadcrumb="Our approach"
-      />
-      <section className="section site-width ap-statement">
-        <Reveal>
-          <div className="eyebrow text-primary">How we work</div>
-          <p>
-            We do not try to be the biggest operator. We try to be precise, reliable and honest,
-            with experienced leaders, structured planning and disciplined execution.
-          </p>
-        </Reveal>
-      </section>
-      <section className="section site-width pt-0 ap-rows">
-        {rows.map((b, i) => {
-          const v = approachVisual[b.title];
-          return (
-            <Reveal key={b.title} className={`ap-row ${i % 2 ? "is-flipped" : ""}`}>
-              <div className="ap-row-image">
-                <Photo image={v?.image ?? "field"} />
-                <span className="ap-row-num">0{i + 1}</span>
-              </div>
-              <div className="ap-row-text">
-                {v && <v.icon aria-hidden="true" />}
-                <h2>{b.title}</h2>
-                <p>{b.text}</p>
-              </div>
-            </Reveal>
-          );
-        })}
-      </section>
-      <section className="section ap-cards-section">
-        <div className="site-width">
-          <SectionHeading eyebrow="And also" title="Three more things we hold to." />
-          <Reveal className="ap-cards">
-            {cards.map((b, i) => {
-              const v = approachVisual[b.title];
-              return (
-                <article key={b.title}>
-                  <div className="ap-card-image">
-                    <Photo image={v?.image ?? "field"} />
-                  </div>
-                  <span className="ap-card-num">0{i + 4}</span>
-                  {v && <v.icon aria-hidden="true" />}
-                  <h3>{b.title}</h3>
-                  <p>{b.text}</p>
-                </article>
-              );
-            })}
-          </Reveal>
-        </div>
-      </section>
-      <section className="ap-numbers">
-        <div className="site-width">
-          {bigNumbers.map((x) => (
-            <div key={x.t}>
-              <strong>{x.n}</strong>
-              <span>{x.t}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-      <CTA title={approach.ctaTitle} text={approach.ctaText} button="Contact us" />
+      {page ? (
+        <SectionRenderer sections={page.sections} />
+      ) : (
+        <section className="section site-width thank-you">
+          <h1>This page is not available.</h1>
+          <p>It may have moved. You can head back to the home page or contact us.</p>
+        </section>
+      )}
     </PageTransition>
   );
+}
+
+export function ApproachPage() {
+  return <SectionPage slug="our-approach" />;
 }
 
 export function ThankYouPage() {

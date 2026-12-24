@@ -3924,3 +3924,35 @@ button.rmap-marker {
     min-height: 360px;
   }
 }
+
+/* sections renderer extras */
+.prose-block {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 52rem;
+  margin-bottom: 1rem;
+  color: #34424f;
+}
+.section-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.section-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+blockquote p {
+  font: 400 clamp(1.6rem, 3vw, 2.4rem) / 1.35 var(--font-display);
+  max-width: 52rem;
+}
+blockquote cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Booking and payment",
+    "items": [
+      {
+        "q": "How do I book a trip?",
+        "a": "Choose a trip, press Book Now or Enquire, and send your dates and experience. We confirm availability and send the booking form and the payment details. Read the Payment Policy before paying."
+      },
+      {
+        "q": "Can I join a group departure or do a private trip?",
+        "a": "Most trips run as small groups of four to eight. Any trip can also run as a private trip on your dates. Write to us through the Customise button on the trip page."
+      },
+      {
+        "q": "What is your cancellation policy?",
+        "a": "It is set out on each trip page and in the Payment Policy. Cancellation charges rise as the departure date gets closer, and a part of the amount is not refundable at any time. We strongly advise trip cancellation insurance."
+      }
+    ]
+  },
+  {
+    "title": "Fitness and experience",
+    "items": [
+      {
+        "q": "Which trip is right for my first Himalayan trek?",
+        "a": "Look at the Difficulty and Fitness Level on the trip page. Good first trips are the Rupshu Lakes, Chandratal to Bara Shigri, the Lungnak valley and Duhangan Col. Write to us if you are unsure."
+      },
+      {
+        "q": "Do I need climbing experience?",
+        "a": "Treks need none. First peaks around 5,000 m such as Jagatsukh need basic fitness and our skills briefing. Technical climbs and expeditions need previous experience, which we will ask you about."
+      },
+      {
+        "q": "How do you handle altitude sickness?",
+        "a": "Itineraries include acclimatisation days. Guides carry a first aid kit, oxygen and a satellite communicator and are trained to recognise symptoms. The guide makes the decision to rest, descend or stop."
+      }
+    ]
+  },
+  {
+    "title": "Planning and logistics",
+    "items": [
+      {
+        "q": "When is the best time to go?",
+        "a": "It depends on the region. See the season table on the Regions page and the Best Time on each trip."
+      },
+      {
+        "q": "What if the weather or the road changes the plan?",
+        "a": "Itineraries are plans, not promises. The guide may change the route or timing for safety. Every trip has reserve days, and we explain every change on the spot."
+      },
+      {
+        "q": "Where do I stay on trips?",
+        "a": "Hotels in towns, tents on the trail, and homestays or guesthouses in villages such as Kaza, Padum and Lingshed."
+      },
+      {
+        "q": "Is there mobile coverage?",
+        "a": "Only in towns. On the trail teams carry a satellite communicator."
+      },
+      {
+        "q": "How do I reach the start of a trip?",
+        "a": "Each trip page lists the meeting town, such as Manali, Leh, Kargil or Jammu. We arrange transfers from there."
+      }
+    ]
+  },
+  {
+    "title": "Safety and responsibility",
+    "items": [
+      {
+        "q": "Who are the guides?",
+        "a": "Experienced mountain professionals with years of work in the Himalaya, supported by local staff in every region. Select expeditions use certified (UIAGM level) guides at extra cost."
+      },
+      {
+        "q": "What insurance do I need?",
+        "a": "See the Preparation Guide."
+      },
+      {
+        "q": "How do you protect the places you visit?",
+        "a": "Small groups, waste carried out, local staff and suppliers, and Leave No Trace practice. See Our Approach."
+      }
+    ]
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "id": "page-our-approach",
+    "slug": "our-approach",
+    "title": "Our approach",
+    "seo": {
+      "title": "Our approach to safety, guiding and responsible travel",
+      "description": "How Pahadi Bakra plans trips, chooses and trains guides, manages risk in the mountains and limits its impact on the places it works.",
+      "image": "field"
+    },
+    "sections": [
+      {
+        "id": "ap-hero",
+        "type": "hero",
+        "visible": true,
+        "data": {
+          "eyebrow": "Our approach",
+          "title": "Do a few things well.",
+          "subtitle": "Small teams, careful planning and respect for the places we work in.",
+          "image": "field"
+        }
+      },
+      {
+        "id": "ap-statement",
+        "type": "richText",
+        "visible": true,
+        "data": {
+          "eyebrow": "How we work",
+          "size": "lead",
+          "body": [
+            "We do not try to be the biggest operator. We try to be precise, reliable and honest, with experienced leaders, structured planning and disciplined execution."
+          ]
+        }
+      },
+      {
+        "id": "ap-planning",
+        "type": "imageText",
+        "visible": true,
+        "data": {
+          "heading": "Planning",
+          "body": [
+            "Every journey starts with realistic planning: the terrain, the season, the access and the people. We build reserve days into each itinerary and we say clearly what is included and what is not. The focus stays on the mountains, not on managing avoidable problems."
+          ],
+          "image": "custom",
+          "icon": "route",
+          "number": "01"
+        }
+      },
+      {
+        "id": "ap-guides",
+        "type": "imageText",
+        "visible": true,
+        "data": {
+          "heading": "Guides and team",
+          "body": [
+            "We work with trained mountain professionals who have spent years in the field, climbing, guiding and running expeditions. Many of our team members have more than ten years of experience. We follow established international guiding practices, and select expeditions can be led by certified (UIAGM level) guides at an extra cost. In every region we also work with local staff, who bring knowledge of the routes, the weather and the people."
+          ],
+          "image": "toti",
+          "icon": "users",
+          "number": "02",
+          "flip": true
+        }
+      },
+      {
+        "id": "ap-safety",
+        "type": "imageText",
+        "visible": true,
+        "data": {
+          "heading": "Safety in the mountains",
+          "body": [
+            "Decisions are made in the field by the guide, using the weather, the snow, the group and the route. Guides are trained in first aid. Teams carry a first aid kit, oxygen, and a satellite communicator where there is no mobile coverage. Acclimatisation days are part of every high-altitude itinerary, and the guide may rest, change or stop any day for safety. We tell guests plainly about the risks before they book."
+          ],
+          "image": "snow",
+          "icon": "shield",
+          "number": "03"
+        }
+      },
+      {
+        "id": "ap-more",
+        "type": "cards",
+        "visible": true,
+        "data": {
+          "eyebrow": "And also",
+          "heading": "Three more things we hold to.",
+          "items": [
+            {
+              "title": "Equipment",
+              "text": "Shared safety gear is logged, inspected after every trip and retired on a fixed schedule. Guests are welcome to ask us to check their own equipment.",
+              "image": "customComfort",
+              "icon": "backpack",
+              "number": "04"
+            },
+            {
+              "title": "Small groups",
+              "text": "Groups stay small, usually four to eight guests on treks and three to five on serious climbs. Small groups move better, make less impact and allow us to adjust to the weather and the team.",
+              "image": "customSupport",
+              "icon": "footprints",
+              "number": "05"
+            },
+            {
+              "title": "Local communities and the environment",
+              "text": "We hire local porters, cooks, horsemen and drivers, and we pay them fairly. We follow Leave No Trace practice, carry out our waste, avoid single-use plastic and camp only in established places. Through the Chhattisgarh Climbing Initiative and our field projects we train local youth and build adventure work that stays in the community.",
+              "image": "field",
+              "icon": "leaf",
+              "number": "06"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-numbers",
+        "type": "stats",
+        "visible": true,
+        "data": {
+          "items": [
+            {
+              "value": "2018",
+              "label": "The year we started"
+            },
+            {
+              "value": "6",
+              "label": "Regions we work in"
+            },
+            {
+              "value": "4 to 8",
+              "label": "Guests on a trek"
+            },
+            {
+              "value": "3 to 5",
+              "label": "Guests on a serious climb"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-cta",
+        "type": "cta",
+        "visible": true,
+        "data": {
+          "title": "Have a question about safety or planning?",
+          "text": "Write to us before you book. We answer every question.",
+          "button": {
+            "label": "Contact us",
+            "href": "/contact"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "project-backyard",
+    "name": "Project Backyard",
+    "location": "Jashpur & Bastar, Chhattisgarh",
+    "description": "Rock climbing, trekking, biking tours and wildlife exploration. Building outdoor opportunities close to our own ground.",
+    "image": "field",
+    "status": "Current",
+    "id": "project-backyard"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "project-miyar",
+    "name": "Project Miyar",
+    "location": "Miyar Valley, Himachal Pradesh",
+    "description": "Rock climbing, bouldering, trekking and alpinism in the granite landscapes of a remote Himalayan valley.",
+    "image": "treks",
+    "status": "Current",
+    "id": "project-miyar"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "project-highland",
+    "name": "Project Highland",
+    "location": "Zanskar, Ladakh",
+    "description": "Rock climbing, bouldering and alpinism. Exploration and considered development in the high landscapes of Zanskar.",
+    "image": "hero",
+    "status": "Current",
+    "id": "project-highland"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "project-shergaon",
+    "name": "Project Shergaon",
+    "location": "Mount Abu Wildlife Sanctuary, Rajasthan",
+    "description": "Rock climbing, bouldering and wildlife exploration in an exceptional protected landscape.",
+    "image": "climbs",
+    "status": "Completed",
+    "id": "project-shergaon"
+  }
+]

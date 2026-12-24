@@ -38,7 +38,7 @@ export interface Trip extends Document {
   elevation: string;
   technical: number;
   physical: number;
-  image: string;
+  image: ImageInput;
   description: string;
   overview?: string;
   expect?: string;
@@ -79,7 +79,7 @@ export interface Region extends Document {
   name: string;
   shortName: string;
   tagline: string;
-  image: string;
+  image: ImageInput;
   lat: number;
   lng: number;
   cardFacts: string[];
@@ -106,7 +106,7 @@ export interface Region extends Document {
 export interface Guide extends Document {
   name: string;
   role: string;
-  image: string;
+  image: ImageInput;
   bio: string;
   credentials?: string[];
 }
@@ -114,13 +114,13 @@ export interface Project extends Document {
   name: string;
   location: string;
   description: string;
-  image: string;
+  image: ImageInput;
   status: "Current" | "Completed";
 }
 export interface GovernmentProject extends Document {
   name: string;
   description: string;
-  image: string;
+  image: ImageInput;
 }
 export interface Enquiry {
   firstName: string;
@@ -147,7 +147,7 @@ export interface SiteConfig extends Document {
 export interface BlogPost extends Document {
   title: string;
   excerpt: string;
-  image: string;
+  image: ImageInput;
   author: string;
   body: string[];
 }
@@ -175,8 +175,127 @@ export interface Peak extends Document {
   valleyId: string;
   summary: string;
   /** Keys from src/data/images.ts. */
-  photos: string[];
+  photos: ImageInput[];
   videos: PeakVideo[];
   /** Slugs from src/data/trips.ts that climb or cross this feature. */
   tripSlugs: string[];
+}
+
+/** An image uploaded through the admin app. Legacy content may still use a string key from src/data/images.ts. */
+export interface MediaRef {
+  url: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+export type ImageInput = string | MediaRef;
+export type IconName =
+  | "route"
+  | "users"
+  | "shield"
+  | "backpack"
+  | "footprints"
+  | "leaf"
+  | "mountain"
+  | "compass"
+  | "calendar"
+  | "map";
+export interface PageButton {
+  label: string;
+  href: string;
+}
+/** Sections an editor can add, remove, hide and reorder. One renderer per type lives in components/sections. */
+export type PageSection =
+  | {
+      id: string;
+      type: "hero";
+      visible: boolean;
+      data: {
+        eyebrow?: string;
+        title: string;
+        subtitle?: string;
+        image?: ImageInput;
+        buttons?: PageButton[];
+      };
+    }
+  | {
+      id: string;
+      type: "richText";
+      visible: boolean;
+      data: { eyebrow?: string; heading?: string; body: string[]; size?: "normal" | "lead" };
+    }
+  | {
+      id: string;
+      type: "imageText";
+      visible: boolean;
+      data: {
+        heading: string;
+        body: string[];
+        image: ImageInput;
+        icon?: IconName;
+        number?: string;
+        flip?: boolean;
+      };
+    }
+  | {
+      id: string;
+      type: "cards";
+      visible: boolean;
+      data: {
+        eyebrow?: string;
+        heading?: string;
+        items: {
+          title: string;
+          text: string;
+          image?: ImageInput;
+          icon?: IconName;
+          number?: string;
+        }[];
+      };
+    }
+  | {
+      id: string;
+      type: "stats";
+      visible: boolean;
+      data: { items: { value: string; label: string }[] };
+    }
+  | { id: string; type: "quote"; visible: boolean; data: { text: string; author?: string } }
+  | {
+      id: string;
+      type: "gallery";
+      visible: boolean;
+      data: { heading?: string; images: ImageInput[] };
+    }
+  | {
+      id: string;
+      type: "tripGrid";
+      visible: boolean;
+      data: {
+        eyebrow?: string;
+        heading: string;
+        tripType?: TripType;
+        region?: string;
+        limit?: number;
+      };
+    }
+  | {
+      id: string;
+      type: "cta";
+      visible: boolean;
+      data: { title: string; text?: string; button?: PageButton };
+    };
+export interface PageDoc extends Document {
+  title: string;
+  seo: { title: string; description: string; image?: ImageInput; noindex?: boolean };
+  sections: PageSection[];
+}
+export interface FaqGroup {
+  title: string;
+  items: { q: string; a: string }[];
+}
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  published: boolean;
 }

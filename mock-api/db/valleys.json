@@ -1,0 +1,42 @@
+[
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "id": "duhangan",
+    "slug": "duhangan-valley",
+    "name": "Duhangan Valley",
+    "region": "Himachal Pradesh",
+    "summary": "A glaciated side valley above Jagatsukh near Manali, gateway to Jagatsukh, Norbu, Consolation and Duhangan Col."
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "id": "lidder",
+    "slug": "lidder-valley",
+    "name": "Lidder Valley",
+    "region": "Kashmir",
+    "summary": "The approach to Kolahoi, the highest peak of Kashmir, through high alpine meadows."
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "id": "markha",
+    "slug": "markha-valley",
+    "name": "Markha Valley",
+    "region": "Ladakh",
+    "summary": "Dry Ladakhi high country around Kang Yatse and Dzo Jongo, with serious altitude."
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "id": "tso-moriri",
+    "slug": "tso-moriri",
+    "name": "Tso Moriri Basin",
+    "region": "Ladakh",
+    "summary": "The remote Changthang plateau and the Mentok Kangri ridge above Tso Moriri."
+  }
+]

@@ -13,9 +13,9 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { imageFor } from "@/data/images";
+import { assetFor, imageFor } from "@/data/images";
 import { copy } from "@/data/siteConfig";
-import type { Trip, Guide, Project, GovernmentProject } from "@/types";
+import type { Trip, Guide, Project, GovernmentProject, ImageInput } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Parallax } from "@/components/site/motion";
 
@@ -32,11 +32,11 @@ export function Photo({
   className = "",
   eager = false,
 }: {
-  image: string;
+  image: ImageInput;
   className?: string;
   eager?: boolean;
 }) {
-  const data = imageFor(image);
+  const data = assetFor(image);
   return (
     <img
       src={data.src}
@@ -84,7 +84,7 @@ export function Hero({
 }: {
   title: string;
   description?: string;
-  image?: string;
+  image?: ImageInput;
   eyebrow?: string;
   breadcrumb?: string;
   children?: ReactNode;

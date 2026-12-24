@@ -30,6 +30,7 @@ import { Route as FieldWorkChhattisgarhClimbingInitiativeRouteImport } from './r
 import { Route as FieldWorkCollaborationsRouteImport } from './routes/field-work.collaborations'
 import { Route as FieldWorkGovernmentCollaborationRouteImport } from './routes/field-work.government-collaboration'
 import { Route as FieldWorkProjectsRouteImport } from './routes/field-work.projects'
+import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as RegionsIndexRouteImport } from './routes/regions.index'
 import { Route as RegionsSlugRouteImport } from './routes/regions.$slug'
 import { Route as SkiSlugRouteImport } from './routes/ski.$slug'
@@ -143,6 +144,11 @@ const FieldWorkProjectsRoute = FieldWorkProjectsRouteImport.update({
   path: '/field-work/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PSlugRoute = PSlugRouteImport.update({
+  id: '/p/$slug',
+  path: '/p/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegionsIndexRoute = RegionsIndexRouteImport.update({
   id: '/regions/',
   path: '/regions/',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/field-work/collaborations': typeof FieldWorkCollaborationsRoute
   '/field-work/government-collaboration': typeof FieldWorkGovernmentCollaborationRoute
   '/field-work/projects': typeof FieldWorkProjectsRoute
+  '/p/$slug': typeof PSlugRoute
   '/regions/$slug': typeof RegionsSlugRoute
   '/ski/$slug': typeof SkiSlugRoute
   '/treks/$slug': typeof TreksSlugRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/field-work/collaborations': typeof FieldWorkCollaborationsRoute
   '/field-work/government-collaboration': typeof FieldWorkGovernmentCollaborationRoute
   '/field-work/projects': typeof FieldWorkProjectsRoute
+  '/p/$slug': typeof PSlugRoute
   '/regions/$slug': typeof RegionsSlugRoute
   '/ski/$slug': typeof SkiSlugRoute
   '/treks/$slug': typeof TreksSlugRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/field-work/collaborations': typeof FieldWorkCollaborationsRoute
   '/field-work/government-collaboration': typeof FieldWorkGovernmentCollaborationRoute
   '/field-work/projects': typeof FieldWorkProjectsRoute
+  '/p/$slug': typeof PSlugRoute
   '/regions/$slug': typeof RegionsSlugRoute
   '/ski/$slug': typeof SkiSlugRoute
   '/treks/$slug': typeof TreksSlugRoute
@@ -276,6 +285,7 @@ export interface FileRouteTypes {
     | '/field-work/collaborations'
     | '/field-work/government-collaboration'
     | '/field-work/projects'
+    | '/p/$slug'
     | '/regions/$slug'
     | '/ski/$slug'
     | '/treks/$slug'
@@ -304,6 +314,7 @@ export interface FileRouteTypes {
     | '/field-work/collaborations'
     | '/field-work/government-collaboration'
     | '/field-work/projects'
+    | '/p/$slug'
     | '/regions/$slug'
     | '/ski/$slug'
     | '/treks/$slug'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/field-work/collaborations'
     | '/field-work/government-collaboration'
     | '/field-work/projects'
+    | '/p/$slug'
     | '/regions/$slug'
     | '/ski/$slug'
     | '/treks/$slug'
@@ -361,6 +373,7 @@ export interface RootRouteChildren {
   FieldWorkCollaborationsRoute: typeof FieldWorkCollaborationsRoute
   FieldWorkGovernmentCollaborationRoute: typeof FieldWorkGovernmentCollaborationRoute
   FieldWorkProjectsRoute: typeof FieldWorkProjectsRoute
+  PSlugRoute: typeof PSlugRoute
   RegionsSlugRoute: typeof RegionsSlugRoute
   TreksSlugRoute: typeof TreksSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -518,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FieldWorkProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/p/$slug': {
+      id: '/p/$slug'
+      path: '/p/$slug'
+      fullPath: '/p/$slug'
+      preLoaderRoute: typeof PSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/regions/': {
       id: '/regions/'
       path: '/regions'
@@ -587,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   FieldWorkCollaborationsRoute: FieldWorkCollaborationsRoute,
   FieldWorkGovernmentCollaborationRoute: FieldWorkGovernmentCollaborationRoute,
   FieldWorkProjectsRoute: FieldWorkProjectsRoute,
+  PSlugRoute: PSlugRoute,
   RegionsSlugRoute: RegionsSlugRoute,
   TreksSlugRoute: TreksSlugRoute,
   BlogIndexRoute: BlogIndexRoute,

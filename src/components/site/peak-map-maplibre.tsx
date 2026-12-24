@@ -3,7 +3,7 @@ import { AttributionControl, Map as MapLibreMap, setWorkerUrl } from "maplibre-g
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Compass, Maximize2, Minus, Mountain, Plus } from "lucide-react";
-import { imageFor } from "@/data/images";
+import { assetFor } from "@/data/images";
 import type { Peak, Trip, Valley } from "@/types";
 
 export type MapView = "2d" | "3d";
@@ -386,8 +386,8 @@ export default function PeakMap({
           onMouseLeave={scheduleHoverClose}
         >
           <img
-            src={imageFor(hoveredPeak.photos[0] ?? "hero").src}
-            alt={imageFor(hoveredPeak.photos[0] ?? "hero").alt}
+            src={assetFor(hoveredPeak.photos[0] ?? "hero").src}
+            alt={assetFor(hoveredPeak.photos[0] ?? "hero").alt}
           />
           <span className="eyebrow">
             {hoveredValley} · {hoveredPeak.region}

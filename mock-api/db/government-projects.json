@@ -1,0 +1,62 @@
+[
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "deshdekha",
+    "name": "Development of Deshdekha Climbing Sector",
+    "description": "A community-run adventure sector in Jashpur, developed with government support.",
+    "image": "field",
+    "id": "deshdekha"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "winter-wonderland",
+    "name": "Central India’s First Trail Running Event",
+    "description": "Winter Wonderland — a 30 km trail running event in Jashpur.",
+    "image": "treks",
+    "id": "winter-wonderland"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "adventure-institute",
+    "name": "Rock Climbing & Adventure Institute",
+    "description": "The state’s first adventure institute, developed as a pilot initiative.",
+    "image": "climbs",
+    "id": "adventure-institute"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "rural-livelihood",
+    "name": "Rural Livelihood & Development Project",
+    "description": "Locally rooted opportunity across North and South Chhattisgarh.",
+    "image": "field",
+    "id": "rural-livelihood"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "tribal-expedition",
+    "name": "Tribal Himalayan Alpine Climbing Expedition",
+    "description": "India’s first tribal-centric alpine expedition, in the Duhangan Valley.",
+    "image": "snow",
+    "id": "tribal-expedition"
+  },
+  {
+    "createdAt": "2026-10-09T00:00:00Z",
+    "updatedAt": "2026-10-09T00:00:00Z",
+    "published": true,
+    "slug": "udgam",
+    "name": "Cultural & Tourism Promotional Event",
+    "description": "UDGAM — connecting culture, communities and responsible tourism.",
+    "image": "hero",
+    "id": "udgam"
+  }
+]
