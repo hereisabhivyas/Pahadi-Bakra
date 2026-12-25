@@ -47,6 +47,21 @@ async function notFoundAsNull<T>(fn: () => Promise<T>): Promise<T | null> {
   }
 }
 
+function activePreviewToken(): string | null {
+  if (typeof window === "undefined") return null;
+  const token = new URLSearchParams(window.location.search).get("preview")?.trim();
+  return token || null;
+}
+
+async function fetchPreviewDoc<T>(token: string): Promise<T | null> {
+  if (!apiUrl) return null;
+  try {
+    return await request<T>(`preview/${encodeURIComponent(token)}`);
+  } catch {
+    return null;
+  }
+}
+
 export async function getTrips(filters: TripFilters = {}): Promise<Trip[]> {
   const params = new URLSearchParams();
   if (filters.type) params.set("type", filters.type);
@@ -65,6 +80,11 @@ export async function getTrips(filters: TripFilters = {}): Promise<Trip[]> {
 }
 
 export async function getTripBySlug(slug: string): Promise<Trip | null> {
+  const preview = activePreviewToken();
+  if (preview) {
+    const doc = await fetchPreviewDoc<Trip>(preview);
+    if (doc && doc.slug === slug) return doc;
+  }
   if (!apiUrl) return (await localTrips()).find((t) => t.slug === slug && t.published) ?? null;
   return notFoundAsNull(() =>
     withFallback<Trip>(`trips/${encodeURIComponent(slug)}`, async () => {
@@ -101,6 +121,11 @@ export const getBlogPosts = (): Promise<BlogPost[]> =>
   );
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  const preview = activePreviewToken();
+  if (preview) {
+    const doc = await fetchPreviewDoc<BlogPost>(preview);
+    if (doc && doc.slug === slug) return doc;
+  }
   const local = async () => {
     const found = (await import("@/data/blog")).blogPosts.find(
       (p) => p.slug === slug && p.published,
@@ -142,6 +167,14 @@ export const getTestimonials = (): Promise<Testimonial[]> =>
 
 /** A page built from sections. Returns null if no published page has that slug. */
 export async function getPage(slug: string): Promise<PageDoc | null> {
+  const preview = activePreviewToken();
+  if (preview) {
+    const doc = await fetchPreviewDoc<unknown>(preview);
+    if (doc) {
+      const parsed = pageSchema.safeParse(doc);
+      if (parsed.success && parsed.data.slug === slug) return parsed.data as PageDoc;
+    }
+  }
   const local = async () => {
     const found = (await import("@/data/pages")).pages.find((p) => p.slug === slug && p.published);
     if (!found) throw new ApiError("Not found", 404);
