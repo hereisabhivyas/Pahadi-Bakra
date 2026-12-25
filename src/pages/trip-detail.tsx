@@ -104,7 +104,7 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
         <div className="trip-detail-facts">
           {[
             { label: "Duration", value: `${trip.duration} days · Ex. ${trip.startCity}` },
-            { label: "Best time", value: trip.bestTime ?? "Contact us for the season" },
+            { label: "Best time", value: trip.bestTime || "Contact us for the season" },
             { label: "Elevation", value: trip.elevation },
             { label: "Location", value: trip.region },
           ].map((f) => (
@@ -135,13 +135,13 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
             <section className="detail-section" id="overview">
               <div className="eyebrow text-primary mb-3">The objective</div>
               <h2>Overview</h2>
-              <p>{trip.overview ?? trip.description}</p>
+              <p>{trip.overview || trip.description}</p>
               <h3 className="mt-8 mb-4">What to expect</h3>
-              <p>{trip.expect ?? copy.trip.expect}</p>
+              <p>{trip.expect || copy.trip.expect}</p>
             </section>
             <section className="detail-section" id="itinerary">
               <h2>Detailed itinerary</h2>
-              {trip.itinerary ? (
+              {trip.itinerary && trip.itinerary.length > 0 ? (
                 <>
                   <p className="mb-6">{copy.trip.itineraryNote}</p>
                   {trip.itinerary.map((day) => (
@@ -165,7 +165,7 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
             </section>
             <section className="detail-section" id="details">
               <h2>Details & price</h2>
-              {trip.includes && trip.excludes ? (
+              {trip.includes?.length && trip.excludes?.length ? (
                 <div className="two-columns">
                   <div>
                     <h3 className="mb-3">Price includes</h3>
@@ -213,7 +213,7 @@ export function TripDetailPage({ trip }: { trip: Trip }) {
             </section>
             <section className="detail-section" id="equipment">
               <h2>Equipment checklist</h2>
-              {trip.equipment ? (
+              {trip.equipment && trip.equipment.length > 0 ? (
                 <div className="equipment-grid">
                   {trip.equipment.map((group) => (
                     <div className="equipment-group" key={group.name}>
